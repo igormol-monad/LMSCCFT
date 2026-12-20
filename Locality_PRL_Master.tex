@@ -1,0 +1,1396 @@
+% Self-contained article with End Matter. Compile three times with pdfLaTeX.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,longbibliography]{revtex4-2}
+\usepackage{amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{pxfonts}
+\usepackage{tgpagella}
+\usepackage{mathrsfs}
+% Scale the script alphabet to the text and index sizes.
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5 <6.5-8>rsfs7 <8->rsfs10}{}
+\usepackage{microtype}
+\usepackage{bm}
+\usepackage{url}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1E354C}
+\definecolor{crossref}{HTML}{315779}
+\definecolor{citation}{HTML}{116762}
+\usepackage[colorlinks=true,linkcolor=crossref,citecolor=citation,
+            urlcolor=citation,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Locality and the Multiparticle Spectrum in Celestial CFT},pdfauthor={Igor Mol}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Scri}{\mathscr{I}}
+\newcommand{\charge}{\mathcal{Q}}
+\newcommand{\CS}{\mathcal{CS}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\vac}{\ket{\Omega}}
+\newcommand{\bravac}{\bra{\Omega}}
+\newcommand{\col}{\mathrm{c}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\papertitle}{Locality and the Multiparticle Spectrum in Celestial CFT}
+\newcommand{\Sec}[1]{Sec.~\ref{#1}}
+\newcommand{\Eq}[1]{Eq.~(\ref{#1})}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+% Compact, numbered APS headings with PDF bookmarks.
+\makeatletter
+\def\frontmatter@title@format{\fontsize{14}{17}\selectfont\bfseries\color{ink}\centering\parskip\z@skip}
+\let\apsnormalsize\normalsize
+\renewcommand{\normalsize}{\apsnormalsize\fontsize{9}{10.6}\selectfont
+  \addtolength{\abovedisplayskip}{-2.5pt}%
+  \addtolength{\belowdisplayskip}{-2.5pt}}
+\normalsize
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+    {-8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}%
+    {\normalfont\normalsize\bfseries\color{ink}\centering}}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+    {-6pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}%
+    {\normalfont\normalsize\itshape\color{ink}\centering}}
+\def\@hangfroms@section#1#2{#1#2}
+\def\@hangfrom@section#1#2#3{\@hangfrom{#1#2}#3}
+\makeatother
+\newcounter{app}
+\renewcommand{\theapp}{\Alph{app}}
+\newcommand{\proofpart}[2]{%
+  \par\refstepcounter{app}\label{#1}%
+  \setcounter{equation}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesubsection}{\theapp.\arabic{subsection}}%
+  \renewcommand{\theHsubsection}{app.\theapp.\arabic{subsection}}%
+  \section*{Appendix \theapp: #2}}
+% Leave the left margin clear for the arXiv identifier on US Letter.
+\setlength{\textwidth}{7in}
+\setlength{\oddsidemargin}{-0.25in}
+\setlength{\evensidemargin}{-0.25in}
+\setlength{\textheight}{9.5in}
+\setlength{\topmargin}{\dimexpr-0.25in-\headheight-\headsep\relax}
+\setcounter{secnumdepth}{2}
+\hypersetup{bookmarksnumbered=true}
+\begin{document}
+\title{\papertitle}
+\author{Igor Mol}
+\email{igormol@ime.unicamp.br}
+\affiliation{Institute of Exact Sciences, Federal University of Juiz de Fora (UFJF), Juiz de Fora, Minas Gerais, Brazil}
+\begin{abstract}
+Can the celestial operator product expansion account for the multiparticle spectrum if its intermediate primaries are local along the generators of future null infinity? By locality we mean that, at distinct celestial points, the vacuum expectation of the commutator of a primary with its adjoint vanishes even after an arbitrary time translation of either operator. We show that if the four-momentum spectrum lies in the closed future cone, every such principal-series primary takes the vacuum to a state with no timelike four-momentum. The obstruction to completeness arises already for two free massless scalars. Kulp and Pasterski propose to identify the dimensions of exchanged two-particle operators through the poles of the celestial OPE kernel. For scalar exchange we find that the poles of its beta function have real parts $2+2k$, $k=0,1,\ldots$. We then construct real analytic two-particle wave packets for which every residue vanishes, although the amplitude for creating the packet is strictly positive.
+
+Conservation of supertranslation charge constrains the change in gravitational memory when two gravitons deflect. Can the deflection amplitude determine the conserved charge itself? Consider a BMS-invariant two-graviton sector with no additional state labels at fixed momenta and helicities. Suppose that the full supertranslation charge and the beam axis can be measured simultaneously. Agreement with Einstein's deflection amplitude to first order in Newton's constant $G$ then forces the assignment proposed by Donnay and Herfray. The pair carries the hard supermomentum associated with its total four-momentum. At fixed invariant mass $M>0$ and for all sufficiently small $G>0$, the full charge in the centre-of-momentum frame is exactly $M/(4\pi)$ per unit solid angle with probability one. We also establish this conclusion without assuming simultaneous measurability, under stronger hypotheses on the BMS representation and the Einstein limit. If the charge of a single graviton is confined to its ray, preparing the second must already change the charge in a patch of sky traversed by neither particle. The subsequent scattering conserves it.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Can the celestial operator product expansion (OPE)~\cite{GHP,CP} account for the multiparticle spectrum if each of the intermediate primaries is local along a null generator of future null infinity? We shall see that the difficulty arises already for two free massless scalars. We need only require that the OPE reproduce the amplitude for creating a single, suitably chosen two-particle wave packet. Even this requirement is incompatible with a locality condition imposed solely on the vacuum two-point functions of the intermediate principal-series primaries.
+
+To understand the difficulty, consider an outgoing massless particle in four-dimensional Minkowski spacetime. In Bondi coordinates, future null infinity has the form $\Scri^+\cong\R_u\times S^2$, where $u$ is retarded time. At fixed stereographic coordinates $(z,\bar z)$, varying $u$ traces a null generator $\gamma_{z,\bar z}$ of $\Scri^+$. The space of these generators is the celestial sphere $\CS\cong S^2\cong\mathbb{CP}^1$. We use $z$ as a local holomorphic coordinate and $\bar z$ as its complex conjugate.
+
+We use the metric $\eta_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$. The particle has four-momentum $p^\mu=E q^\mu(z,\bar z)$, where $E=p^0>0$, $q^\mu=(1,\vec{n})$ and
+\begin{equation}\label{direction}
+ \vec{n}(z,\bar z)=
+ \frac{(z+\bar z,-\mathrm{i}(z-\bar z),1-z\bar z)}{1+z\bar z}.
+\end{equation}
+The celestial Mellin transform integrates over $E$ at fixed $(z,\bar z)$. Each Mellin mode thus superposes energies along a single null ray in momentum space. We still know which generator of $\Scri^+$ the particle reaches.
+
+Consider now two massless scalars of equal energy $E$ moving in opposite directions. We may rotate the beams at fixed total four-momentum. Superposing the rotated states with equal amplitude and phase over all directions projects the pair onto the $s$ wave. No preferred axis remains. What, then, does the celestial point assigned to this wave denote?
+
+We may still boost the pair. At fixed invariant mass the $s$-wave function depends only on the worldvelocity of the pair. The point $(z,\bar z)$ labels a harmonic in the expansion of this function.
+
+Indeed, let $\vec{n}_i=\vec{n}(z_i,\bar z_i)$ be the direction of particle $i$. Its momentum is $p_i^\mu=E_i(1,\vec{n}_i)$ and the total momentum is $P^\mu=p_1^\mu+p_2^\mu$. Although each particle is massless, the invariant mass $M$ of the pair satisfies
+\begin{equation}
+ M^2=P^\mu P_\mu=2E_1E_2(1-\vec{n}_1\cdot\vec{n}_2).
+ \label{mass}
+\end{equation}
+For $\vec{n}_1\ne\vec{n}_2$ the total four-momentum is timelike. In the centre-of-momentum frame $M$ is the total energy. For our beams $M=2E$.
+
+How much of the two-particle Hilbert space would we retain if we restricted ourselves to $M=0$? By Eq.~\eqref{mass} the corresponding spectral projection multiplies the wave function by the indicator of $z_1=z_2$. It vanishes on every normalisable state since this diagonal in $\CS\times\CS$ has measure zero for $\prod_{i=1}^2[\dd^3p_i/(2E_i)]$.
+
+The diagonal can still support terms such as $\delta^{(2)}(z_1-z_2)$. To see what such terms in the OPE miss, return to our two beams before averaging over rotations. Choose two disjoint caps on the celestial sphere, one small disc about each beam direction. Smear each insertion against a smooth function supported inside its cap. The product of the two test functions vanishes in a neighbourhood of the diagonal, as do all its derivatives. Thus every distribution supported on the diagonal gives zero on this test. The same holds for any distributional limit of sums of such terms.
+
+Kulp and Pasterski (KP)~\cite{KP} decompose the two-particle continuum into irreducible Poincar\'e representations labelled by $M$ and the total angular momentum $j$ in the centre-of-momentum frame. Our $s$ wave has $j=0$. The worldvelocity of the pair $v^\mu=P^\mu/M$ ranges over the unit future hyperboloid
+\begin{equation}\label{hyperboloid}
+ H^3=\{v^\mu:v^\mu v_\mu=1,\ v^0>0\}.
+\end{equation}
+The Lorentz decomposition introduces conformal harmonics on $H^3$ labelled by a dimension $\Delta$, a celestial spin $J$ and a point $(z,\bar z)$ on the celestial sphere~\cite{PS,LZ,IN}. For the $s$ wave $J=0$ and the harmonic is
+\begin{equation}\label{harmonic}
+ K_\Delta(v;z,\bar z)=[v^\mu q_\mu(z,\bar z)]^{-\Delta}.
+\end{equation}
+In the centre-of-momentum frame $v^\mu=(1,\vec{0})$, so $K_\Delta=1$ everywhere on the celestial sphere. Neither direction of flight can be inferred from $(z,\bar z)$.
+
+So far we have only changed basis in the two-particle Hilbert space. KP represent each generalised basis state by a single celestial primary acting on the vacuum~\cite[Eqs.~(3.17) and (3.49)--(3.50)]{KP}. Their OPE can reproduce our $s$ wave only if some of these primaries, suitably smeared, create states with timelike four-momentum.
+
+Can such a primary be local along a null generator of $\Scri^+$? Smear the primary and its adjoint over disjoint families of generators. A time translation moves points along each generator, leaving the two families disjoint. We require the vacuum two-point function to be unchanged when we interchange the operators at any relative time. We impose no condition on matrix elements of their commutator between excited states.
+
+We shall prove that, if the four-momentum spectrum lies in the closed future cone, every principal-series primary satisfying this locality condition takes the vacuum to a state orthogonal to all of KP's $M>0$ channels. KP's decomposition of the two-particle Hilbert space remains intact, since it makes no assumption about commutators.
+
+Let us set the commutator condition aside. We may confine the total three-momentum of our scalar pair to an arbitrarily narrow cone. Can we likewise confine its independent celestial coefficients to a small region of the sphere? For the $s$ wave at fixed positive invariant mass, a single finite positive energy moment suffices to give the independent coefficients of a nonzero packet support on the entire sphere at almost every principal-series dimension. Conversely, confining these coefficients to a proper cap forces every positive energy moment to diverge.
+
+One might hope to recover a discrete OPE by deforming the contour of integration in $\Delta$ and summing the residues. KP propose to identify the dimensions of the exchanged two-particle operators with the positions of the poles. We shall correct both the pole locations and the normalisation of the beta-function residues in their scalar example~\cite[Eqs.~(3.54)--(3.56)]{KP}. For two massless scalars of dimensions $\Delta_i=1+\mathrm{i}\lambda_i$ put $\delta=\lambda_1-\lambda_2$. The scalar shadow has dimension $2-\Delta$, giving poles at
+\begin{equation}\label{intropoles}
+ \Delta=2+2k\pm\mathrm{i}\delta,\qquad k=0,1,\ldots,
+\end{equation}
+in place of $1+2k\pm\mathrm{i}\delta$. The first poles thus lie to the right of the principal-series contour.
+
+Do the corrected residues suffice to recover the amplitude? We shall construct real analytic two-particle packets with finite energy moments of every order for which all the residues vanish, although the amplitude for creating the packet is strictly positive. We shall also examine whether descendants at a single celestial point suffice to reproduce this amplitude.
+
+Even if we retain the entire two-particle spectrum, how much can we learn about an operator by applying it to the vacuum? The commutator of an incoming creation operator and an outgoing annihilation operator with disjoint celestial supports annihilates the scattering vacuum, as does its adjoint. Yet a matrix element of this same commutator between one-particle states can give the whole amplitude for the deflection of two particles~\cite{CDJ}.
+
+Suppose we supply all the missing scattering amplitudes. Consider two massless particles, labelled 1 and 2, scattering into particles 3 and 4. We may decompose the incoming pair $(1,2)$ and the outgoing pair $(3,4)$ into irreducible Poincar\'e representations. KP envisage imposing the usual Euclidean crossing equations on celestial correlators~\cite[p.~44]{KP}. What would be required to describe the same amplitude by combining particles $(1,3)$ and $(2,4)$ instead?
+
+The pair $(1,2)$ carries four-momentum $p_1+p_2$. The pair $(1,3)$ carries the momentum transferred in the collision, $p_1-p_3$. Since the particles are massless,
+\begin{equation}\label{intropairings}
+\begin{aligned}
+ (p_1+p_2)^2&= 2p_1\cdot p_2\ge0,\\
+ (p_1-p_3)^2&=-2p_1\cdot p_3\le0.
+\end{aligned}
+\end{equation}
+Whenever particle 3 emerges in a direction different from that of particle 1, no physical state can carry the latter four-momentum.
+
+The crossing equations alone prescribe neither the intermediate states nor the topology in which to perform the expansion. Suppose we dispense altogether with the requirement that the intermediate states carry physical four-momenta.
+
+Even in the absence of interactions the incoming and outgoing wave packets may overlap. The identity in the scattering operator gives precisely this overlap. Subtracting it removes the contribution of free propagation. Can we assign a vector in some Hilbert space to each of the new pairs and recover the remaining amplitude by taking their scalar product?
+
+We prove that the two assignments cannot both be linear and continuous in the Hilbert norms of the pairs. Indeed, whenever two-particle scattering differs from free propagation and respects spacetime translations, we can choose normalised superpositions of at most $n$ product wave packets in each new pair for which the magnitude of the rearranged pairing grows at least as $n^{1/3}$ (Theorem~\ref{thm:realign}).
+
+Must the scattering amplitude itself be singular? Suppose the remaining amplitude has the form
+\begin{equation}\label{introconservingkernel}
+ \delta^{(4)}(p_1+p_2-p_3-p_4)\,\mathcal M .
+\end{equation}
+We assume that $\mathcal M$ is locally bounded. The momentum-conserving delta function enters our estimate just as it enters the celestial Mellin transform. All four energies may stay bounded away from zero whilst the momentum transfer becomes arbitrarily small. We shall prove that precisely one derivative in the transferred three-momentum, shared between the two wave functions, restores continuity on compact momentum regions away from zero energy and collinear incidence (Theorem~\ref{thm:sharp}).
+
+In gravity we can ask quite directly what changes when we add the second particle. Suppose we have specified the gravitational field accompanying a single graviton. Can we add a second graviton without changing the supertranslation charge in a region of the celestial sphere containing neither momentum direction?
+
+Let $\charge[f]$ be the full charge associated with the supertranslation $u\mapsto u+f(z,\bar z)$, where the weight $f$ is a smooth real function on $\CS$. The conservation law reviewed by Strominger~\cite[Sec.~5.2]{StromingerIR} requires
+\begin{equation}\label{introconservation}
+ \charge^{\mathrm{out}}[f]S=S\charge^{\mathrm{in}}[f].
+\end{equation}
+Consider two gravitons of equal energy moving in opposite directions. If the particle contributions along the two beams accounted for the full charge, its conservation would fix the beam axis and forbid deflection. Gravitational memory can compensate for the change in the particle contributions~\cite{PSamp}.
+
+What value must the conserved charge have? Choose a patch of sky traversed by neither the incoming nor the outgoing particles. For a shift supported in this patch the conservation law requires the gravitational contributions on the two sides to agree. Could both vanish?
+
+Let $M$ be the total energy in the centre-of-momentum frame. A constant shift of retarded time is a time translation, so $\charge[1]=M$. A rotationally invariant charge would therefore be
+\begin{equation}\label{introcharge}
+ \charge[f]=\frac{M}{4\pi}\int_{\CS}\dd\Omega\,f .
+\end{equation}
+This is the familiar supermomentum of a massive particle at rest~\cite{BH}. Donnay and Herfray~\cite{DH} have proposed assigning to a dressed configuration the hard supermomentum associated with its total four-momentum. Ordinary four-momentum conservation then suffices to conserve the full supermomentum. We ask whether this assignment is necessary. For a two-graviton sector satisfying the hypotheses of \hyperref[sec:einstein]{\emph{The Einstein limit}}, we prove that agreement with the Einstein deflection amplitude forces precisely this assignment.
+
+Rotational invariance of a state does not imply rotational invariance of every charge profile measured in it. Consider the two gravitons in an $s$ wave. Averaging the particle contributions over the beam axis gives Eq.~\eqref{introcharge} for the \emph{mean} charge. For the quadrupole $f(\vec{n})=(3n_3^2-1)/2$, however, the variance of the particle contribution is $M^2/5$. It would vanish if this contribution satisfied Eq.~\eqref{introcharge} with probability one. We shall see how to distinguish these possibilities by measuring the angular momentum of the pair after a supertranslation.
+
+We consider a two-graviton sector invariant under the Bondi--Metzner--Sachs (BMS) group, with no additional state labels at fixed momenta and helicities. We require agreement with Einstein gravity only to first order in Newton's constant $G$. Yet under either set of hypotheses, at fixed $M>0$ and for all sufficiently small $G>0$, the incoming and outgoing pairs both satisfy Eq.~\eqref{introcharge} exactly, with probability one.
+
+Return now to our patch of sky. For a nonzero $f\ge0$ supported there, the charge must be strictly positive even before the collision. If the charge of a single graviton is confined to its ray, preparing the second graviton must already have changed the charge in this patch. The subsequent scattering conserves it. Whether a gravitational field can supply the required contribution remains open.
+
+\subsection{Organisation}
+We first determine the momentum support of the states created by a vacuum-local primary and apply the result to KP's OPE. We then examine the celestial support of two-particle packets, the proposed residue expansion and the action of a mixed in--out commutator on a one-particle state. We ask in which norms a rearrangement of the scattering matrix elements is continuous. Finally, we study how a supertranslation affects the spin of a pair and what graviton deflection tells us about its full charge. Appendices~\ref{rayproof}--\ref{rigidity} contain the longer proofs. Further calculations and counterexamples are given in the Supplemental Material~\cite{SM}.
+
+\section{Locality along the null generators of \texorpdfstring{$\Scri^+$}{future null infinity}}
+Can a celestial primary associated with a single null generator of $\Scri^+$ prepare our scalar pair from the vacuum?
+
+Since the vacuum carries no four-momentum, an operator which prepares the pair must transfer timelike four-momentum. Let us therefore determine which four-momenta a celestial primary satisfying vacuum locality can transfer to the vacuum. We shall see that the answer depends on where we smear the primary on the celestial sphere.
+
+\subsection{Vacuum locality}
+Let $\vac$ be an invariant vacuum in a strongly continuous unitary representation of the Poincar\'e group or its double cover. Denote the generators of spacetime translations by $P^\mu$ and their joint spectral measure by $E_P$. For a normalised state $\ket{\psi}$, the probability that a measurement of the four-momentum gives a value in a Borel set $B$ is
+\begin{equation}\label{momentumprob}
+ \PP_\psi(P\in B)=\bra{\psi}E_P(B)\ket{\psi}=\|E_P(B)\ket{\psi}\|^2 .
+\end{equation}
+We call the support of this measure the \emph{spectral support} of the state. We assume the spectrum condition
+\begin{equation}\label{spectrum}
+ \supp E_P\subseteq\overline V_+
+ =\{p^\mu:p^\mu p_\mu\ge0,\ p^0\ge0\}.
+\end{equation}
+For an observer with future-directed unit timelike worldvector $t^\mu$, the Hamiltonian is $H=t_\mu P^\mu$, or simply $P^0$ in the observer's frame.
+
+Consider a principal-series primary of dimension $\Delta=1+\mathrm{i}\lambda$, $\lambda\in\R$, and celestial spin $J$. Let $g\in{\rm SL}(2,\C)$ have rows $(a,b)$ and $(c,d)$, and put $z'=g\cdot z=(az+b)/(cz+d)$. In a local spin frame we use the convention of KP~\cite[Eq.~(3.24)]{KP} for the vacuum vectors,
+\begin{equation}\label{primarylaw}
+\begin{aligned}
+ U(g)\mathcal O_{\Delta,J}(z,\bar z)\vac
+ &=\mathcal J_{\Delta,J}(g,z)\mathcal O_{\Delta,J}(z',\bar z')\vac,\\
+ \mathcal J_{\Delta,J}(g,z)
+ &=|D|^{-2\Delta}\left(\frac{D}{|D|}\right)^{-2J},
+ \quad D=cz+d .
+\end{aligned}
+\end{equation}
+Since $2J$ is integral, the phase is single-valued on the double cover. We understand the first equality distributionally. We shall need no transformation law on excited states.
+
+A primary of sharp $\lambda$ and celestial position need not create a normalisable state. We therefore smear in $\lambda$ as well as over the sphere. For $\varphi,\chi\in C_c^\infty(\R\times\C;\C)$ and fixed $J$ put
+\begin{equation}\label{smearing}
+ \mathcal O[\varphi]=\int_{\R}\dd\lambda\int_{\C}\dd^2z\,
+ \varphi(\lambda,z,\bar z)\,\mathcal O_{1+\mathrm{i}\lambda,J}(z,\bar z).
+\end{equation}
+Here $\dd^2z=\dd\operatorname{Re}z\,\dd\operatorname{Im}z$. The operator $\mathcal O[\varphi]$ is linear in $\varphi$. We assume that the states $\mathcal O[\varphi]\vac$ and $\mathcal O[\varphi]^\dagger\vac$ exist and depend continuously on~$\varphi$.
+
+The \emph{celestial support} $\supp_{\CS}\varphi$ is the projection of $\supp\varphi$ onto $\CS$. Two tests with disjoint celestial supports select disjoint families of generators of $\Scri^+$.
+
+Although the primary carries no retarded-time coordinate, we may translate it in time by conjugating it with $\mathrm{e}^{\mathrm{i}\tau H}$. In the observer's Bondi frame the translation shifts $u$ by $\tau$ along each generator. The two families therefore remain disjoint however far we translate one insertion relative to the other.
+
+\begin{definition}\label{def:locality}
+A celestial primary $\mathcal O$ satisfies \emph{vacuum locality along the null generators of $\Scri^+$} if
+\begin{equation}
+ \bravac\bigl[\mathcal O[\chi]^\dagger,\mathrm{e}^{\mathrm{i}\tau H}\mathcal O[\varphi]\mathrm{e}^{-\mathrm{i}\tau H}\bigr]\vac=0
+ \label{local}
+\end{equation}
+for every pair of tests $\varphi,\chi$ with disjoint celestial supports and every time translation $\tau\in\R$.
+\end{definition}
+The vacuum expectation values in Eq.~\eqref{local} are scalar products of smeared states. We impose no condition on matrix elements of the commutator between excited states. A Euclidean celestial OPE alone does not imply Eq.~\eqref{local}.
+
+\subsection{Momentum support}
+The Mellin transform of a massless particle superposes energies along a single null ray. Suppose now that we know nothing about the particle content of $\mathcal O[\varphi]\vac$. What restriction does vacuum locality place on its four-momentum?
+
+\begin{theorem}[Momentum support]\label{thm:support}
+Suppose that the spectrum condition holds and that the Lorentz principal-series primary $\mathcal O$ satisfies vacuum locality (Definition~\ref{def:locality}). For every test $\varphi$, each nonzero four-momentum in the spectral support of $\mathcal O[\varphi]\vac$ has the form
+\begin{equation}\label{nullray}
+ p^\mu=E q^\mu(z,\bar z),\qquad E>0,
+\end{equation}
+with $(z,\bar z)\in\supp_{\CS}\varphi$. In particular,
+\begin{equation}
+ E_{P^\mu P_\mu>0}\mathcal O[\varphi]\vac=0 .
+ \label{ray}
+\end{equation}
+\end{theorem}
+Thus, if we smear the primary inside a cap, every nonzero four-momentum in the spectral support of the resulting state must be null and point into that cap. We made no assumption that the primary creates a one-particle state. In particular, \Eq{ray} excludes our scalar pair.
+
+\begin{proof}
+Take $\varphi$ and $\chi$ with disjoint celestial supports. We shall first ask whether the states they prepare are orthogonal when we restrict their energies to the same interval.
+
+Translate $\mathcal O[\varphi]$ by $\tau$, keeping $\mathcal O[\chi]^\dagger$ fixed. When the translated primary acts first, $\mathrm{e}^{-\mathrm{i}\tau H}$ leaves the vacuum ket invariant. In the reverse order, $\mathrm{e}^{\mathrm{i}\tau H}$ leaves the vacuum bra invariant. Expanding the commutator in Eq.~\eqref{local} therefore gives
+\begin{equation}
+ \bravac\mathcal O[\chi]^\dagger \mathrm{e}^{\mathrm{i}\tau H}\mathcal O[\varphi]\vac
+ =\bravac\mathcal O[\varphi] \mathrm{e}^{-\mathrm{i}\tau H}\mathcal O[\chi]^\dagger\vac .
+ \label{orders}
+\end{equation}
+Let $E_H(I)$ project onto the energy interval $I$. To see which frequencies occur in Eq.~\eqref{orders}, insert the spectral resolution
+\begin{equation}\label{energyresolution}
+ \mathrm{e}^{\pm \mathrm{i}\tau H}=\int_{[0,\infty)}\dd E_H(E)\,\mathrm{e}^{\pm \mathrm{i}\tau E}.
+\end{equation}
+The lower limit follows from $H\ge0$. Writing the phase as $\mathrm{e}^{\mathrm{i}\tau\omega}$, we see that an intermediate state of energy $E$ contributes at $\omega=E\ge0$ on the left of Eq.~\eqref{orders} and at $\omega=-E\le0$ on the right.
+
+Each side is the Fourier transform of a finite complex measure in $\omega$. Equality for all $\tau$ implies equality of the measures by uniqueness of the Fourier transform. Only zero belongs to both half-lines. The measure on the right vanishes on every interval $I\subset(0,\infty)$, so the one on the left gives
+\begin{equation}\label{energyorthogonal}
+ \bravac\mathcal O[\chi]^\dagger E_H(I)\mathcal O[\varphi]\vac=0 .
+\end{equation}
+The projected states are orthogonal however narrow the interval of positive energies.
+
+Can we also restrict their three-momenta? An observer moving relative to us measures a different energy. By considering all inertial observers we can obtain information about all four components of the momentum.
+
+By \Eq{spectrum} only the origin can contribute at zero energy. Remove this contribution by putting
+\begin{equation}\label{zeroremoved}
+ \ket{\Psi_\varphi}=T\varphi=(1-E_P(\{0\}))\mathcal O[\varphi]\vac .
+\end{equation}
+A common boost preserves disjointness on $\CS$. Apply \Eq{energyorthogonal} to the transformed tests and use \Eq{primarylaw} to transfer the boost to the energy projection. Rescaling the time translation now allows us to replace $H$ by $b_\mu P^\mu$ for any future-directed timelike $b^\mu$.
+
+Since $b_\mu p^\mu>0$ on $\overline V_+\setminus\{0\}$, the two states have zero overlap in every spectral interval of $b_\mu P^\mu$. Weighting by a decaying exponential gives
+\begin{equation}\label{laplace}
+\begin{aligned}
+ &\bra{\Psi_\chi}\mathrm{e}^{-b_\mu P^\mu}\ket{\Psi_\varphi}\\
+ &\quad=\int_{\overline V_+}\bra{\Psi_\chi}\dd E_P(p)\ket{\Psi_\varphi}\,
+ \mathrm{e}^{-b_\mu p^\mu}=0 .
+\end{aligned}
+\end{equation}
+This is the Laplace transform of the complex measure $B\mapsto\bra{\Psi_\chi}E_P(B)\ket{\Psi_\varphi}$. Uniqueness of the transform gives, for every Borel set $B$ in momentum space (Appendix~\ref{rayproof}),
+\begin{equation}\label{diag}
+ \bra{\Psi_\chi}E_P(B)\ket{\Psi_\varphi}=0 .
+\end{equation}
+
+\subsection{The momentum associated with a celestial point}
+How can we determine which four-momenta are associated with a single celestial point when we have only smeared states?
+
+Take $B=\overline V_+$ in \Eq{diag}. The scalar product $\langle\Psi_\chi\vert\Psi_\varphi\rangle$ vanishes for disjoint celestial supports. Its distributional kernel is therefore supported on the diagonal $z=z'$ of $\CS\times\CS$. At this stage $\lambda$ and $\lambda'$ are independent. Even the angular dependence is not fixed. Derivatives of $\delta^{(2)}(z-z')$ have precisely the same support as the delta distribution itself.
+
+Invariance under $z\mapsto z+c$ makes the coefficients of the delta distribution and its derivatives independent of the common angular coordinate. To distinguish the delta distribution from its derivatives, consider a dilation $z\mapsto az$, $a>0$. By Eqs.~\eqref{primarylaw} and~\eqref{smearing} the test becomes
+\begin{equation}\label{testdilation}
+ a^{-1+\mathrm{i}\lambda}\varphi(\lambda,z/a,\bar z/a).
+\end{equation}
+In the scalar product the two factors of $a^{-1}$ cancel the area factor $a^2$. Each derivative brings a further $a^{-1}$. A term with $k$ derivatives thus acquires the factor $a^{-k+\mathrm{i}(\lambda'-\lambda)}$. Invariance under all dilations excludes $k>0$. For $k=0$ the remaining phase requires $\lambda=\lambda'$.
+
+Positivity now leaves a positive measure $\sigma$ in the principal-series parameter (Appendix~\ref{rayproof}). Suppressing $\bar z$ in the tests, we obtain
+\begin{equation}\label{angularnorm}
+ \langle\Psi_\chi\vert\Psi_\varphi\rangle
+ =\int_{\C}\dd^2z\int_{\R}\dd\sigma(\lambda)\,
+ \overline{\chi(\lambda,z)}\varphi(\lambda,z).
+\end{equation}
+If $\sigma=0$, only zero four-momentum occurs and we are done. Otherwise fix a profile $h(\lambda)$ of unit norm in $L^2(\dd\sigma)$ and take $\varphi(\lambda,z)=h(\lambda)f(z)$. The squared norm of $\ket{\Psi_{hf}}$ is simply $\int_{\C}\dd^2z\,|f(z)|^2$. How much of it remains if we restrict the four-momentum to $B$?
+
+By \Eq{diag}, contributions from disjoint angular regions remain orthogonal after the projection. Appendix~\ref{rayproof} shows that we can consequently write
+\begin{equation}\label{conditional}
+ \|E_P(B)\ket{\Psi_{hf}}\|^2
+ =\int_{\C}\dd^2z\,|f(z)|^2\mu_{h,z}(B),
+\end{equation}
+where $\mu_{h,z}$ is a probability measure on momentum space. This formula determines the measures only almost everywhere. To examine a particular point, we use the continuous covariant representative constructed in Appendix~\ref{rayproof}.
+
+Choose the point $z=0$, where $q^\mu=(1,\vec e_3)$. The null rotations fixing this worldvector act on the sphere by
+\begin{equation}\label{nullmobius}
+ z\longmapsto\frac{z}{1+cz},\qquad c\in\C .
+\end{equation}
+They fix the origin and have unit derivative there. The multiplier in \Eq{primarylaw} is unity at the origin for every $\lambda,J$. Thus the profile $h$ is unchanged and $\mu_{h,0}$ must be invariant under these null rotations.
+
+Put $p^\pm=p^0\pm p^3$ and $\vec p_\perp=(p^1,p^2)$. In momentum space the same transformations give
+\begin{equation}\label{nullmom}
+ p^-\mapsto p^-,\qquad
+ \vec p_\perp\mapsto\vec p_\perp+\vec a\,p^-,
+ \quad\vec a\in\R^2 .
+\end{equation}
+On $p^->0$ the ratios $\vec p_\perp/p^-$ therefore undergo arbitrary translations. Their distribution would give a finite translation-invariant measure on the plane. Every bounded disc has infinitely many disjoint translates and must have zero measure. Countably many such discs cover the plane.
+
+The spectrum condition gives $p^-\ge0$, so we are left with $p^-=0$. But then
+\begin{equation}\label{nullcone}
+ 0\le p^\mu p_\mu=p^+p^--|\vec p_\perp|^2=-|\vec p_\perp|^2 .
+\end{equation}
+Thus $\vec p_\perp=0$ and $p^0=p^3$. Apart from the origin, only the ray $p^\mu=E(1,\vec e_3)$, $E>0$, remains.
+
+Rotating back gives the corresponding ray at every celestial point, for every profile $h$. The general form of \Eq{conditional} in Appendix~\ref{rayproof} then confines the momentum measure to the rays through $\supp_{\CS}\varphi$ and the origin. Their union is closed since $\supp_{\CS}\varphi$ is compact. Restoring the zero-momentum component removed in \Eq{zeroremoved} proves Eqs.~\eqref{nullray} and~\eqref{ray}.
+\end{proof}
+
+\subsection{The two-particle contribution to the celestial OPE}
+Let us now see how Theorem~\ref{thm:support} bears on KP's celestial OPE~\cite[Sec.~3.3.2, Eq.~(3.45)]{KP}. For two massless scalars let $\mathcal O_i=\mathcal O_{1+\mathrm{i}\lambda_i,0}(z_i,\bar z_i)$ and put $\Delta=1+\mathrm{i}\lambda$. In our normalisation the formal expansion in the two-scalar sector reads
+\begin{equation}\label{kpformal}
+ \begin{aligned}
+ &\mathcal O_1\mathcal O_2
+ =\sum_{j\in\mathcal J}\sum_{J=-j}^{j}
+ \int_0^\infty\!\dd M\,\frac{M^3}{8}
+ \int_{\R}\!\dd\lambda\,\frac{\lambda^2+J^2}{4\pi^3}\\
+ &\quad{}\times\int_{\C}\dd^2w\,
+ \langle\mathcal O_1\mathcal O_2
+ \mathcal O^{M,j}_{2-\Delta,-J}(w,\bar w)\rangle\,
+ \mathcal O^{M,j}_{\Delta,J}(w,\bar w).
+ \end{aligned}
+\end{equation}
+We write $\dd R$ for the measure in the first line, including the sums, with $R=(M,j;\Delta,J)$. Two-body phase space fixes the density in invariant mass $M$. At fixed $M$ and angular momentum $j$ the Lorentz decomposition gives the density in $\lambda$ for each celestial spin $J$~\cite[Eqs.~(3.49) and (3.50)]{KP}. We derive both densities in the Supplemental Material~\cite[Sec.~SI~E]{SM}. For distinguishable scalars $\mathcal J=\{0,1,\ldots\}$. For identical scalars only even $j$ occur since exchange reverses the relative momentum.
+
+The three-point function pairs the scalars with the shadow $(2-\Delta,-J)$ of the intermediate primary~\cite[Appendix~B.2]{KP}. In each term a single primary $\mathcal O^{M,j}_{\Delta,J}$ acts on $\vac$~\cite[Eq.~(3.17)]{KP}. If the smeared primaries satisfy vacuum locality, Theorem~\ref{thm:support} excludes timelike momentum from each packet they create. Can a superposition of these packets reproduce our pair?
+
+For the two beams of the Introduction we add the four-momenta of the two massless scalars, since both particles are present in the final state. This gives $P^\mu=(2E,\vec{0})$ and $P^\mu P_\mu=4E^2$. In forming a superposition we add the \emph{amplitudes} for reaching a given final state.
+
+Let us therefore choose a two-particle packet $\ket{\psi}$ and compare the amplitudes for creating it on the two sides of \Eq{kpformal}.
+
+\begin{proposition}[Superpositions of single insertions]\label{prop:overlap}
+Let $\ket{\psi}$ be a wave packet whose total four-momentum is timelike with probability one. Suppose that each primary $\mathcal O_a$ satisfies the hypotheses of Theorem~\ref{thm:support}. Then every finite superposition of the states $\mathcal O_a[\varphi_a]\vac$ is orthogonal to $\ket{\psi}$. This remains true for limits of finite sums, even if we require only the overlap to converge.
+\end{proposition}
+
+\begin{proof}
+By hypothesis $E_{P^\mu P_\mu>0}\ket{\psi}=\ket{\psi}$. Since this projection is self-adjoint, $\bra{\psi}E_{P^\mu P_\mu>0}=\bra{\psi}$. For each term in the superposition, Eq.~\eqref{ray} gives
+\begin{equation}\label{kporthogonal}
+ \bra{\psi}\mathcal O_a[\varphi_a]\vac
+ =\bra{\psi}E_{P^\mu P_\mu>0}\mathcal O_a[\varphi_a]\vac=0 .
+\end{equation}
+The overlap vanishes for every finite sum and hence in the limit.
+\end{proof}
+
+Can we find a packet for which the product of the two scalar insertions gives a nonzero amplitude? Smear the insertions as in \Eq{smearing}, one in each of the disjoint caps of the Introduction, and put $A_i=\mathcal O_i[\varphi_i]$.
+
+Consider first two free identical massless scalars. Take $A_i=a^\dagger(u_i)$, where $u_i$ is the nonzero one-particle wave function obtained by Mellin synthesis. The transform leaves the momentum direction unchanged. Thus $\langle u_1\vert u_2\rangle=0$, even after an arbitrary time translation of either packet. The canonical commutation relations then give vacuum locality for the individual creation operators~\cite[Sec.~SI~F]{SM}.
+
+When we apply both operators to the vacuum, the same commutation relations give, for $\ket{\Phi}=A_1A_2\vac$,
+\begin{equation}\label{freepair}
+ \|\Phi\|^2=\|u_1\|^2\|u_2\|^2+
+ |\langle u_1\vert u_2\rangle|^2=\|u_1\|^2\|u_2\|^2>0 .
+\end{equation}
+Since the two particles travel in distinct directions, their total four-momentum is timelike with probability one. We could already take $\ket{\psi}=\ket{\Phi}$ in Proposition~\ref{prop:overlap}.
+
+We may, however, wish to exclude arbitrarily small and arbitrarily large invariant masses. We can do so without assuming that the product creates only two particles.
+
+\begin{proposition}[Creation of a two-particle state]\label{prop:pair}
+Suppose that $\ket{\Phi}=A_1A_2\vac$ is normalisable and has a nonzero two-scalar component. Then there exists a two-scalar packet $\ket{\psi}$ for which $\bra{\psi}A_1A_2\vac=\langle\psi\vert\psi\rangle>0$. Its invariant mass can be confined to a finite interval $I$ bounded away from zero.
+\end{proposition}
+
+\begin{proof}
+By Eq.~\eqref{mass} only collinear momenta give $M=0$, and these form a set of measure zero. We can cover $M>0$ by countably many intervals $I=[M_-,M_+]$ with $0<M_-<M_+$. In at least one of them the two-scalar component must have nonzero norm.
+
+Let $\Pi_I$ project orthogonally onto the subspace of two scalars with invariant mass in $I$. Take $\ket{\psi}=\Pi_I\ket{\Phi}$ and leave it unnormalised. Since $\Pi_I^\dagger=\Pi_I=\Pi_I^2$,
+\begin{equation}\label{pairoverlap}
+ \bra{\psi}A_1A_2\vac
+ =\bra{\Phi}\Pi_I\ket{\Phi}
+ =\|\Pi_I\ket{\Phi}\|^2>0 .\qedhere
+\end{equation}
+\end{proof}
+
+We now have two apparently conflicting answers for the same amplitude. The product gives a strictly positive answer by Proposition~\ref{prop:pair}. Every superposition of single insertions satisfying the hypotheses of Theorem~\ref{thm:support} gives zero by Proposition~\ref{prop:overlap}.
+
+In the product $A_1$ acts on $A_2\vac$, whereas each intermediate primary in Eq.~\eqref{kpformal} acts directly on $\vac$. How, then, can the integral reproduce Eq.~\eqref{pairoverlap}?
+
+Smearing the first two entries of the three-point function in Eq.~\eqref{kpformal} with $\varphi_1,\varphi_2$ gives the coefficient
+\begin{equation}\label{kpkernel}
+ C_{12}(R,w,\bar w)
+ =\langle A_1 A_2\mathcal O^{M,j}_{2-\Delta,-J}(w,\bar w)\rangle .
+\end{equation}
+If the expansion holds between $\bra{\psi}$ and $\vac$, Eq.~\eqref{pairoverlap} requires
+\begin{equation}\label{kpblock}
+ \begin{aligned}
+ \langle\psi\vert\psi\rangle
+ &=\int\dd R\int_{\C}\dd^2w\, C_{12}(R,w,\bar w)\\
+ &\qquad{}\times\bra{\psi}\mathcal O^{M,j}_{\Delta,J}(w,\bar w)\vac .
+ \end{aligned}
+\end{equation}
+
+Since $\bra{\psi}\Pi_I=\bra{\psi}$, only the two-scalar component with $M\in I$ can contribute. A state of sharp invariant mass in this continuum is not normalisable. At fixed $j,J$ we therefore smear in $M$ as well as in $\lambda$ and over the sphere. For $h\in C_c^\infty(0,\infty)$ and $\varphi$ as in Eq.~\eqref{smearing}, put
+\begin{equation}\label{kppacket}
+ \begin{aligned}
+ \mathcal O^{j,J}_h[\varphi]
+ &=\int_0^\infty\dd M\,h(M)\int_{\R}\dd\lambda\int_{\C}\dd^2w\\
+ &\qquad{}\times\varphi(\lambda,w,\bar w)\,\mathcal O^{M,j}_{\Delta,J}(w,\bar w).
+ \end{aligned}
+\end{equation}
+Smearing in $M$ preserves the primary transformation law because $M$ is Lorentz invariant. Vacuum locality of the resulting primary is a further assumption.
+
+What convergence of the integral in \Eq{kpblock} do we need?
+
+\begin{definition}[Convergence in a matrix element]\label{def:matrixelement}
+Consider a prescription for evaluating the smeared OPE by a sequence of finite sums of packets of the form~\eqref{kppacket},
+\begin{equation}\label{kpsum}
+ \ket{\Phi_N}=\sum_{a=1}^{K_N}\mathcal O^{j_a,J_a}_{h_a}[\varphi_a]\vac ,
+\end{equation}
+where the tests, angular momenta and celestial spins may depend on $N$. We say that the prescription \emph{reproduces the matrix element} between $\bra{\psi}$ and $\vac$ if
+\begin{equation}\label{kpweak}
+ \lim_{N\to\infty}\langle\psi\vert\Phi_N\rangle
+ =\bra{\psi}A_1A_2\vac .
+\end{equation}
+\end{definition}
+
+For instance, one may truncate the angular momentum sum and approximate the weighted coefficient $M^3(\lambda^2+J^2)C_{12}/(32\pi^3)$ by finite sums of products $h_a(M)\varphi_a(\lambda,w,\bar w)$. Our argument is independent of how these approximations are made. We require neither convergence in norm nor convergence in every matrix element. A formal identity among celestial correlators alone need not imply \Eq{kpweak}.
+
+\begin{corollary}[Vacuum locality and the two-particle spectrum]\label{cor:locality}
+Assume the spectrum condition and Lorentz covariance. Suppose that, after smearing in invariant mass, the intermediate principal-series primaries and their adjoints create states from $\vac$ that depend continuously on the test functions. If KP's expansion reproduces the matrix element of Proposition~\ref{prop:pair} in the sense of Definition~\ref{def:matrixelement}, at least one of these primaries must violate vacuum locality.
+\end{corollary}
+
+\begin{proof}
+If all these primaries satisfied vacuum locality, Proposition~\ref{prop:overlap} would give $\langle\psi\vert\Phi_N\rangle=0$ for every $N$. By Eq.~\eqref{kpweak} we would have $\bra{\psi}A_1A_2\vac=0$, contradicting Eq.~\eqref{pairoverlap}.
+\end{proof}
+
+We may still represent a massive two-particle state by a celestial primary acting on the vacuum. Theorem~\ref{thm:support} tells us what we must relinquish in doing so. Whenever a principal-series primary satisfying our covariance and regularity assumptions creates, upon smearing, a state with a nonzero timelike component, we can find two disjoint families of generators of $\Scri^+$ for which interchanging the primary and its adjoint changes the vacuum two-point function after a suitable time translation.
+
+Already in the free theory the two individual creation operators satisfy vacuum locality, yet no superposition of vacuum-local single insertions can reproduce the overlap of their product with the packet in \Eq{pairoverlap}. We used neither an interaction nor a nontrivial scattering amplitude. No violation of bulk microcausality follows.
+
+Locality for fields at timelike infinity~\cite{Have}, larger Carrollian representations~\cite{Zheng} or transforms using complex momenta~\cite{Chen} requires separate examination.
+
+KP's decomposition of the two-particle Hilbert space remains intact, since it makes no assumption about commutators.
+
+\section{Celestial support of a two-particle wave packet}
+Let us dispense with the commutator condition altogether. Consider a massless particle whose three-momentum is confined to a narrow cone. The directions inside the cone determine a small cap $D$ on the celestial sphere. Suppose we expand the wave packet in conformal primary wavefunctions. Which celestial points occur in this expansion?
+
+For a massless particle the answer follows immediately from the Mellin transform. Since we integrate over energies at fixed direction, only points inside $D$ occur, whatever the conformal dimension.
+
+Can we do likewise for a pair of massless particles? Confine the total three-momentum of the pair to the same cone. When we expand the two-particle wave packet in a basis of independent conformal primary wavefunctions, can we again restrict the celestial points to $D$?
+
+\subsection{Independent celestial coefficients}
+Consider the $s$ wave at fixed invariant mass $M>0$. Denote by $F_\lambda(\vec n)$ the coefficient of the scalar primary of dimension $\Delta=1+\mathrm i\lambda$ labelled by the point $\vec n\in\CS$. Writing the worldvelocity of the pair as $v^\mu=(\cosh r,\sinh r\,\vec k)$, with $\vec k\in S^2$, we have, for a smooth packet of compact support on $H^3$,
+\begin{equation}\label{transform}
+ F_\lambda(\vec n)=\int_{H^3}\dd V\,
+ \frac{\psi(v)}{(v^\mu q_\mu)^{1+\mathrm{i}\lambda}},
+\end{equation}
+where $q^\mu=(1,\vec n)$, $\dd V=\sinh^2r\,\dd r\,\dd\Omega_{\vec k}$ and $H=M\cosh r$ is the total energy. We extend the transform by Plancherel to $L^2(H^3,\dd V)$~\cite{PS}.
+
+For a single worldvelocity the modulus of the kernel is $\mathrm e^r$ in the direction of motion and $\mathrm e^{-r}$ in the opposite direction. At large rapidity it is sharply concentrated about $\vec k$, yet it vanishes nowhere. Could we superpose different worldvelocities so as to cancel the coefficient throughout an open cap?
+
+The coefficients $F_\lambda$ and $F_{-\lambda}$ are related by the shadow transform~\cite{PS}. We therefore retain $\lambda>0$ as independent data. Since the shadow transform mixes different celestial points, the choice of independent data matters when discussing angular support.
+
+\subsection{Celestial support at fixed conformal dimension}
+Suppose that we require the packet to have finite mean energy. In fact, let us require only that some positive moment of its energy distribution be finite.
+
+\begin{theorem}[Celestial support]\label{thm:celestial}
+Let $\psi\in L^2(H^3,\dd V)$ be a nonzero scalar packet of fixed invariant mass $M>0$ satisfying
+\begin{equation}\label{energymoment}
+ \int_{H^3}\dd V\,H^\alpha|\psi(v)|^2<\infty
+ \quad\text{for some }\alpha>0 .
+\end{equation}
+Its independent celestial coefficients admit a continuous $L^2(\CS)$-valued representative in $\lambda$ for which
+\begin{equation}\label{angularfull}
+ \operatorname{ess\,supp}_{\CS} F_\lambda=\CS,
+ \qquad \lambda\in(0,\infty)\setminus Z_\psi ,
+\end{equation}
+where $Z_\psi$ is at most countable. For any given nonempty open cap the spectral parameters at which the coefficient vanishes throughout the cap have no finite accumulation point.
+\end{theorem}
+Thus, however narrowly we confine the direction of the total three-momentum, almost every principal-series dimension contributes in every open cap. The exceptional dimensions cannot be omitted. Even a smooth packet of compact momentum support can have a vanishing coefficient at any prescribed finite collection of dimensions~\cite[Sec.~SI~A]{SM}.
+
+\begin{proof}
+Suppose that $F_\lambda$ vanishes in a cap $U$ at a sequence of distinct positive spectral parameters with a finite accumulation point. The shadow transform samples the coefficient over the whole sphere. Can we recover $F_{-\lambda}$ without leaving the cap?
+
+At large rapidity $H\sim M\mathrm e^r/2$. A finite positive energy moment therefore gives exponential control in rapidity. On the other hand, continuing $\lambda$ away from the real axis introduces a factor of modulus at most $\mathrm e^{|\operatorname{Im}\lambda|r}$, since $\mathrm e^{-r}\le v^\mu q_\mu\le\mathrm e^r$.
+
+Put $s=\alpha/2$. Using
+\begin{equation}\label{capintegral}
+ \int_{S^2}\frac{\dd\Omega_{\vec n}}{v^\mu q_\mu}
+ =\frac{4\pi r}{\sinh r},
+\end{equation}
+Schur's test on the sphere followed by Cauchy--Schwarz in $r$ gives~\cite[Sec.~SI~A]{SM}
+\begin{equation}\label{stripbound}
+ \|F_\lambda\|_2^2\le
+ \frac{16\pi^2}{M^{2s}}\|H^s\psi\|^2
+ \int_0^\infty\dd r\,
+ \frac{r^2\mathrm e^{2|\operatorname{Im}\lambda|r}}{(\cosh r)^{2s}} .
+\end{equation}
+Each differentiation of the kernel in $\lambda$ brings at most a further power of $r$. Thus $F_\lambda$ is holomorphic with values in $L^2(\CS)$ for $|\operatorname{Im}\lambda|<s$. Approximation by compactly supported smooth packets in the norm $\|H^s\psi\|$ identifies its real values with the Plancherel transform almost everywhere.
+
+Restriction to $U$ preserves holomorphy. By the identity theorem the restriction vanishes throughout the strip. In particular, both $F_\lambda$ and $F_{-\lambda}$ vanish in $U$ for every real $\lambda>0$. Analytic continuation in the conformal dimension has allowed us to recover the missing sign of $\lambda$ within the cap itself.
+
+\subsection{Can a coefficient and its shadow vanish in the same cap?}
+The remaining argument concerns the shadow transform at a single conformal dimension. Choose a point inside $U$ and send it to infinity by stereographic projection. The plane representatives
+\begin{equation}\label{capplane}
+ \mathcal F_{\pm\lambda}(z,\bar z)
+ =(1+|z|^2)^{-1\mp\mathrm i\lambda}F_{\pm\lambda}(z,\bar z)
+\end{equation}
+now have compact support. Their Fourier transforms are therefore entire. In Fourier space the shadow transform reduces to multiplication by a phase~\cite[Sec.~SI~A]{SM},
+\begin{equation}\label{capshadow}
+ \widehat{\mathcal F}_{-\lambda}(\xi)
+ =c_\lambda|\xi|^{-2\mathrm i\lambda}
+ \widehat{\mathcal F}_\lambda(\xi),\qquad |c_\lambda|=1 .
+\end{equation}
+Fix a $\lambda>0$ for which this relation holds. By continuity it holds at every $\xi\ne0$. If either Fourier transform is nonzero, choose a ray $\xi=te$, $t>0$, on which it does not vanish identically. The two entire functions of $t$ have equal modulus on the ray and hence the same order of vanishing at zero. Their ratio must therefore have a finite nonzero limit as $t\downarrow0$. Yet the phase $c_\lambda\mathrm e^{-2\mathrm i\lambda\log t}$ winds infinitely often. Both Fourier transforms must vanish. This holds for almost every $\lambda>0$, and Plancherel gives $\psi=0$, a contradiction.
+
+For each open cap the exceptional spectral parameters thus have no finite accumulation point. Taking a countable basis of caps on the sphere, the union of their exceptional sets is at most countable.
+\end{proof}
+
+\subsection{The energy cost of celestial localisation}
+Let us now reverse the question. Suppose that we prescribe the celestial coefficients of the pair and use the inverse transform to prepare the state. Plancherel's theorem allows us to choose square-integrable independent coefficients supported in an arbitrarily small cap. The resulting packet is normalisable. What energy distribution have we prepared?
+
+\begin{corollary}[Energy cost of celestial localisation]\label{cor:energycost}
+Let $\ket{\psi}$ be a normalised scalar packet of fixed invariant mass $M>0$. Suppose that its independent celestial coefficients vanish throughout a nonempty open cap for almost every $\lambda$ in a measurable set of positive measure. Then, for every $\alpha>0$,
+\begin{equation}\label{infinitemoments}
+ \langle H^\alpha\rangle_\psi
+ =\int_{H^3}\dd V\,H^\alpha|\psi(v)|^2=\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+If any such moment were finite, Theorem~\ref{thm:celestial} would allow the coefficient to vanish throughout the cap only at isolated spectral parameters.
+\end{proof}
+
+How much of the celestial sphere must we exclude before the mean energy diverges? An arbitrarily small patch suffices. We need not even exclude it at every conformal dimension. An arbitrarily short open interval of dimensions will do.
+
+Could the divergence of the mean be due to a small tail at very high energies? Confine the independent coefficients to a cap of angular radius $\epsilon$ and restrict $\lambda$ to a fixed bounded interval $I$. For the median energy we obtain~\cite[Sec.~SI~D]{SM}
+\begin{equation}\label{medianenergy}
+ E_{\mathrm{median}}\ge c_I\frac{M}{\epsilon},\qquad c_I>0 .
+\end{equation}
+Thus, as the cap shrinks, even the median energy diverges.
+
+Could we nevertheless prepare a packet of finite mean energy by smearing massive primary wavefunctions over a single cap? We can, using both signs of $\lambda$ and an unbounded range of conformal dimensions. In the Supplemental Material~\cite[Sec.~SI~B]{SM} we construct such a packet with finite energy moments of every order. On eliminating the negative spectral parameters, the shadow transform spreads the independent coefficients outside the cap.
+
+The direction of motion of a massless particle tells us where we may confine its celestial coefficients. The direction of the total three-momentum of a pair does not. Even at a single principal-series dimension, apart from the exceptional set of Theorem~\ref{thm:celestial}, every open cap contributes to the celestial decomposition of the pair. Full support still allows arbitrarily small tails. We have reached this conclusion without imposing any condition on commutators.
+
+\section{What the residues miss}
+Let us continue to impose no locality condition and allow the intermediate primaries to range over the entire celestial sphere. At fixed invariant mass, can we at least confine their conformal dimensions to a discrete set?
+
+Kulp and Pasterski propose to deform the principal-series contour in $\Delta$ and identify the poles of the OPE kernel with exchanged two-particle operators~\cite[pp.~39--40]{KP}. If the integral on the displaced contour vanishes, we recover a discrete expansion, more familiar from ordinary CFT.
+
+Do the contributions of these poles suffice to reproduce the overlap with a two-particle wave packet? Let us seek a packet for which every residue vanishes, although the overlap is nonzero. Would the prescription fare better if we confined the momentum support of the packet to a compact set?
+
+\subsection{The overlap with the incident pair}
+Consider the product of two Mellin-transformed massless scalar creation operators acting on the vacuum. If their OPE is complete, we must obtain the same overlap with any two-particle packet whether we use the product itself or its expansion in celestial primaries. It suffices to test this equality in the relative $s$ wave at fixed invariant mass $M>0$.
+
+Choose a frame with incident momentum directions $z=0,\infty$, antipodal to the corresponding radial directions at $\Scri^-$. Since $4E_0E_\infty=M^2$, we may write
+\begin{equation}
+ E_0=\frac{M}{2y},\qquad E_\infty=\frac{My}{2}.
+\end{equation}
+Varying the energy ratio simply boosts the pair along the beam axis. Indeed, its worldvelocity is
+\begin{equation}
+ v^\mu=\frac{1}{2y}(1+y^2,0,0,1-y^2).
+\end{equation}
+In upper half-space coordinates $(y,Z)$ on $H^3$ this is the geodesic $Z=0$.
+
+Let $\psi(y,Z)$ be the momentum-space wavefunction against which we test the OPE in this fixed-mass channel. Since $\dd E_0\,\dd E_\infty=M\,\dd M\,\dd y/(2y)$, the incident Mellin weights $E_j^{\mathrm i\lambda_j}$ give, up to factors independent of $y$,
+\begin{equation}\label{geo}
+ T_\delta[\psi]=\int_0^\infty\frac{\dd y}{y}\,y^{-\mathrm i\delta}\overline{\psi(y,0)},
+ \qquad \delta=\lambda_0-\lambda_\infty .
+\end{equation}
+Thus the difference of the incident Mellin parameters is conjugate to the rapidity $\log y$ along the geodesic.
+
+An $L^2(H^3)$ class does not determine the values of a wavefunction on a geodesic. We use smooth packets decaying with all covariant derivatives faster than every exponential in the distance $r$ from rest.
+
+\subsection{The scalar block and its poles}
+How does the principal series reproduce \Eq{geo}? In the stereographic plane the scalar harmonic is
+\begin{equation}
+ G_\Delta(y,Z;z)=\left(\frac{y}{y^2+|Z-z|^2}\right)^\Delta .
+\end{equation}
+On the principal series $\Delta=1+\mathrm i\lambda$, its complex conjugate has dimension $\overline\Delta=2-\Delta$. The scalar resolution of the identity~\cite{PS,Guevara} therefore pairs the packet with $G_\Delta$ and the incident pair with its shadow $G_{2-\Delta}$.
+
+Let us first evaluate the latter pairing. Putting $y=|z|\sqrt t$ gives
+\begin{equation}\label{shadowgeo}
+ \int_0^\infty\frac{\dd y}{y}\,y^{-\mathrm i\delta}G_{2-\Delta}(y,0;z)
+ =\tfrac12|z|^{\Delta-2-\mathrm i\delta}B_-,
+\end{equation}
+where, with $x=\Delta/2$,
+\begin{equation}\label{dual}
+ B_-=B\left(1-x+\frac{\mathrm i\delta}{2},1-x-\frac{\mathrm i\delta}{2}\right).
+\end{equation}
+
+For $z\ne0$ the integral in \Eq{shadowgeo} converges absolutely and is holomorphic for $\operatorname{Re}\Delta<2$. It cannot have the poles at $1\pm\mathrm i\delta$ in KP's Eq.~(3.56), on the very contour we wish to deform. Instead, we find
+\begin{equation}\label{blockpoles}
+ \Delta=2+2k\pm\mathrm i\delta,\qquad k=0,1,\ldots,
+\end{equation}
+in agreement with Guevara's scalar block~\cite[Eq.~(B.2)]{Guevara}. The first poles lie one unit to the right of the principal series.
+
+KP's Eq.~(3.56) also misses a factor of two in the beta-function residues. At the first pole $\Delta_+=2+\mathrm i\delta$, with $\delta\ne0$, the first argument of $B_-$ is $-(\Delta-\Delta_+)/2$. Since $B(a,b)\sim1/a$ here, the residue in $\Delta$ is $-2$. Even for the beta function printed in their Eq.~(3.55) the residue at $1+\mathrm i\delta$ is $-2$, in place of $-1$. The factor $1/2$ in \Eq{shadowgeo} is separate.
+
+Inserting \Eq{shadowgeo} in the scalar resolution of the identity gives~\cite[Sec.~SII~A]{SM}
+\begin{equation}\label{paircontour}
+ T_\delta[\psi]=-\frac{1}{4\pi^2}
+ \int_{1-\mathrm i\infty}^{1+\mathrm i\infty}
+ \frac{\dd\Delta}{2\pi\mathrm i}\,
+ \langle\psi,\cI_\delta(\Delta)\rangle ,
+\end{equation}
+where
+\begin{equation}\label{pairblock}
+ \cI_\delta(\Delta)=(\Delta-1)^2B_-
+ \int_{\C}\dd^2z\,|z|^{\Delta-2-\mathrm i\delta}G_\Delta .
+\end{equation}
+After pairing with the packet, the celestial integral is holomorphic for $\operatorname{Re}\Delta>0$. It can remove poles of $B_-$ but introduces no others in this half-plane~\cite[Sec.~SII~A]{SM}.
+
+\subsection{A packet invisible to every residue}
+Do the corrected residues suffice to recover the overlap?
+
+For a real packet $b$ radial about the rest momentum, the celestial transform is independent of direction and reduces to a sine transform,
+\begin{equation}
+ A(\lambda)=\frac{4\pi}{\lambda}\int_0^\infty\dd r\,\sinh r\,b(r)\sin(\lambda r).
+\end{equation}
+The celestial integral in \Eq{pairblock} then gives $\pi A(\lambda)B(x+\mathrm i\delta/2,x-\mathrm i\delta/2)$. Euler's reflection formula applied to the product of the two beta functions gives
+\begin{equation}\label{beforechoice}
+ T_\delta[b]=\frac{1}{4\pi}\int_{\R}\dd\lambda\,
+ \frac{\lambda\sinh(\pi\lambda)A(\lambda)}
+ {\cosh(\pi\lambda)+\cosh(\pi\delta)} .
+\end{equation}
+Can the transform of a physical packet cancel every pole of this kernel?
+
+\begin{theorem}\label{thm:invisible}
+At fixed invariant mass, incident directions and external conformal dimensions, there is an infinite-dimensional space of packets whose celestial transforms vanish identically on $\CS$ at every dimension in \Eq{blockpoles}. It contains real analytic packets with all positive energy moments finite and strictly positive overlap with the incident pair. For these packets every residue in \Eq{paircontour} vanishes.
+\end{theorem}
+\begin{proof}
+Choose
+\begin{equation}\label{choice}
+ A_{\delta,a}(\lambda)=\mathrm e^{-a\lambda^2}
+ (\cosh\pi\lambda+\cosh\pi\delta),\qquad a>0.
+\end{equation}
+Sine inversion gives a real analytic packet $b_{\delta,a}$, regular at rest and decaying as a Gaussian in rapidity~\cite[Sec.~SII~B]{SM}. All positive energy moments are finite.
+
+At the dimensions in \Eq{blockpoles} we have
+\begin{equation}
+ \lambda=\pm\delta-\mathrm i(2k+1),\qquad
+ \cosh\pi\lambda=-\cosh\pi\delta .
+\end{equation}
+Thus the transform vanishes at every celestial point. The integrand in \Eq{beforechoice} is now entire, yet
+\begin{equation}\label{miss}
+ \begin{aligned}
+ T_\delta[b_{\delta,a}]
+ &=\frac{1}{4\pi}\int_{\R}\dd\lambda\,
+ \lambda\sinh(\pi\lambda)\mathrm e^{-a\lambda^2}
+ \\
+ &=\frac{1}{8a}\sqrt{\frac{\pi}{a}}\,
+ \mathrm e^{\pi^2/(4a)}>0 .
+ \end{aligned}
+\end{equation}
+Distinct $a$ give linearly independent Gaussians and hence linearly independent packets.
+\end{proof}
+
+The cancellation already occurs before integration over $\CS$. Even retaining the angular dependence of the exchanged primaries and all their angular derivatives at the dimensions in \Eq{blockpoles} would leave these packets indistinguishable from the zero packet.
+
+Where, then, is the nonzero overlap? On $\lambda=\lambda_{\rm R}-\mathrm iR$ the Gaussian has modulus $\mathrm e^{aR^2-a\lambda_{\rm R}^2}$. For every fixed $R>0$ the end integrals vanish as $|\lambda_{\rm R}|\to\infty$. Since we cross no poles of the paired integrand, the entire answer remains on the displaced contour, however far we move it.
+
+Our outgoing packet depends on the incident Mellin parameters. Can we nevertheless test an OPE identity with independently smeared operators? Since
+\begin{equation}
+ 2\cosh(\pi\delta)=
+ \mathrm e^{\pi\lambda_0}\mathrm e^{-\pi\lambda_\infty}
+ +\mathrm e^{-\pi\lambda_0}\mathrm e^{\pi\lambda_\infty},
+\end{equation}
+linearity of sine inversion expresses our smeared test as a sum of three products of independent tests. An identity valid on every product must hold on their sum. The poles cancel before integration over the incident weights. We justify the subsequent smearing in the weights, directions and invariant mass in the Supplemental Material~\cite[Sec.~SII~C]{SM}.
+
+\subsection{Packets of compact momentum support}
+One might suspect that the difficulty arises from the tails of the packet. What happens if we give its momentum wavefunction compact support?
+
+\begin{theorem}\label{thm:compactres}
+At fixed invariant mass and incident directions, let the external conformal dimensions coincide. For every $\psi\in C_c^\infty(H^3)$ with $T_0[\psi]\ne0$, the residues of $\langle\psi,\cI_0(\Delta)\rangle$ grow exponentially along a subsequence. Their ordinary sum therefore fails to converge even in the sense of distributions.
+\end{theorem}
+\begin{proof}
+Let $d$ be the hyperbolic distance from the incident geodesic and put
+\begin{equation}
+ X=\cosh(2d)=1+\frac{2|Z|^2}{y^2}.
+\end{equation}
+At $\delta=0$ the celestial integral in \Eq{pairblock} gives a hypergeometric function which reduces at successive poles to a Legendre polynomial~\cite[Sec.~SII~D]{SM}. We find
+\begin{equation}
+ \operatorname*{Res}_{\Delta=2+2k}\cI_0(\Delta)
+ =-4\pi(2k+1)P_k(X).
+\end{equation}
+On the incident geodesic $P_k(1)=1$. At any fixed positive distance from it, $P_k(\cosh 2d)$ grows exponentially with $k$.
+
+Could integration against the packet cancel this growth? Integrating over $y$ and the argument of $Z$ leaves a compactly supported density $b_\psi(X)$ with
+\begin{equation}
+ b_\psi(1)=\frac{\pi}{2}T_0[\psi].
+\end{equation}
+Its upper support endpoint $R$ therefore exceeds unity. Using the generating function of the Legendre polynomials and Abel inversion, we prove in the Supplemental Material, even for complex $b_\psi$, that
+\begin{equation}
+ \limsup_{k\to\infty}
+ \left|\int_1^R\dd X\,b_\psi(X)P_k(X)\right|^{1/k}
+ =R+\sqrt{R^2-1}>1 .
+\end{equation}
+This proves the assertion.
+\end{proof}
+
+We wish to recover the value of a density on the incident geodesic from moments which give exponentially increasing weight to regions away from it. For compactly supported packets at equal external dimensions these moments still determine the overlap, although the ordinary sum of residues diverges.\footnote{The residues determine every polynomial moment of $b_\psi$. In Sec.~SII~E of the Supplemental Material we recover $b_\psi(1)$ by integrating against a sequence of polynomials concentrating at $X=1$. This gives finite linear combinations of the residues whose coefficients depend on the truncation order.} For the packets of Theorem~\ref{thm:invisible} every residue agrees with that of the zero packet. No prescription for summing these residues alone can restore the missing information.
+
+\subsection{Descendants at a single insertion}
+So far we have retained the integral over the entire celestial sphere. Can we replace it, too, by a discrete expansion, now in descendants at one of the incident points, as KP envisage?
+
+We encounter a related question concerning moments. In the local coordinate $\zeta=1/z$ at infinity the primary kernel is
+\begin{equation}
+ \left[\frac{y}{|1-\zeta Z|^2+y^2|\zeta|^2}\right]^\Delta .
+\end{equation}
+Every derivative in $\zeta,\bar\zeta$ at zero is $y^\Delta$ times a polynomial in $y,Z,\bar Z$. Thus the descendants measure polynomial moments of the packet in the directions transverse to the incident geodesic. \Eq{geo} requires its \emph{value} on the geodesic. Do all the moments determine this value?
+
+Take $\psi=\mathrm e^{-a\log^2 y}\rho(Z)$ with $\widehat\rho$ smooth, nonnegative, nonzero and supported in a compact annulus away from zero. Since every derivative of $\widehat\rho$ vanishes at zero,
+\begin{equation}
+ \int_{\C}\dd^2Z\,Z^m\bar Z^n\rho(Z)=0,\qquad m,n\geq0.
+\end{equation}
+Yet $\rho(0)>0$, giving
+\begin{equation}
+ T_\delta[\psi]=\rho(0)\sqrt{\frac{\pi}{a}}\,
+ \mathrm e^{-\delta^2/(4a)}>0.
+\end{equation}
+
+Here it is $\widehat\rho$ which has compact support. The momentum wavefunction is real analytic and rapidly decreasing, but extends to arbitrarily large transverse momenta. Its real analyticity does not imply analyticity of the celestial transform in the insertion coordinates. All derivatives of the primary at this insertion pair to zero, even if we vary $\Delta$ or differentiate in it~\cite[Sec.~SII~F]{SM}.
+
+In Theorem~\ref{thm:invisible} we retained the entire celestial sphere and lost the overlap upon restricting the conformal dimensions. Here we may retain every conformal dimension and still lose the overlap upon restricting ourselves to descendants at a single celestial point.
+
+The difficulty arises already for two free massless scalars.\footnote{Discrete expansions of massless radiative data~\cite{FPR} or of a massless Wightman function~\cite{CMS} concern different completeness questions.} We may associate operators with the corrected pole locations and still fail to reproduce the overlap with a two-particle packet.
+
+On which class of states can we discard the displaced contour or replace the celestial integral by descendants? Which physical matrix elements would we cease to describe upon imposing these restrictions?
+
+\section{The second particle}\label{sec:second}
+Suppose the celestial decomposition is complete and we retain every conformal dimension, every celestial point and all remaining representation labels and multiplicities. We can then recover the state $\mathcal A\vac$. Have we learnt how $\mathcal A$ acts upon adding a second particle?
+
+\subsection{Asymptotic products and the scattering vacuum}
+
+\begin{definition}[Asymptotic products]\label{def:asym}
+For stable massless scalars with a common scattering vacuum and the same one-particle sector in both scattering representations, write
+\begin{equation}
+ A_i=a^\dagger_{\rm in}(f_i),\qquad B_j=a_{\rm out}(f_j).
+\end{equation}
+The $f_i$ are smooth packets of compact momentum support away from zero, which we call hard packets. A product involving both incoming and outgoing operators is \emph{mixed}.
+\end{definition}
+
+We use operator products on their domains. For scattering amplitudes it often suffices to pair two well-defined states,
+\begin{equation}\label{pairamplitude}
+ \bravac B_4 B_3 A_1 A_2\vac
+ =\langle B_3^\dagger B_4^\dagger\Omega\mid A_1 A_2\Omega\rangle .
+\end{equation}
+
+KP associate a celestial primary with the state it creates from the scattering vacuum~\cite[Eq.~(3.8)]{KP}. Does this state determine the operator~\cite{Crawley}?
+
+\begin{definition}[Vacuum state--operator correspondence]\label{def:faithful}
+On a space of operators defined on $\vac$, the assignment $\mathcal A\mapsto\mathcal A\vac$ is \emph{faithful} if
+\begin{equation}
+ \mathcal A\vac=\mathcal B\vac
+ \quad\Longrightarrow\quad \mathcal A=\mathcal B .
+\end{equation}
+\end{definition}
+
+\subsection{Adding the second particle}
+
+An annihilation operator kills the vacuum. Its adjoint creates a particle. Would knowing the vacuum vectors of both suffice?
+
+\begin{theorem}\label{thm:second}
+Assume translation covariance of the asymptotic operators and the spectrum condition. Choose the four packets in Definition~\ref{def:asym} with mutually disjoint closed angular supports. For $C=[B_3,A_1]$ we have
+\begin{align}
+ C\vac=C^\dagger\vac&=0,\label{vacuumcommutator}\\
+ \bravac B_4 C A_2\vac
+ &=\bravac B_4 B_3 A_1 A_2\vac .\label{mixed}
+\end{align}
+Here $C^\dagger$ denotes the formal adjoint commutator $[A_1^\dagger,B_3^\dagger]$ and \Eq{mixed} holds also as a form.
+\end{theorem}
+\begin{proof}
+For $i=1,2$ every momentum transferred by $B_3A_i$ is spacelike,
+\begin{equation}
+ (p_i-p_3)^2=-2E_i E_3(1-\vec n_i\cdot\vec n_3)<0.
+\end{equation}
+Neither this transfer nor its opposite can be the four-momentum of a state created from the vacuum. Hence $B_3A_i\vac=A_i^\dagger B_3^\dagger\vac=0$, proving \Eq{vacuumcommutator}.
+
+Put $u=A_2\vac$ and $v=B_4^\dagger\vac$. In the commutator form
+\begin{equation}\label{mixedform}
+ C[v,u]=\langle B_3^\dagger v\mid A_1u\rangle
+       -\langle A_1^\dagger v\mid B_3u\rangle
+\end{equation}
+the second term vanishes. The first is the amplitude~\eqref{pairamplitude}.
+\end{proof}
+
+With a second particle the transfer $p_1-p_3$ can equal $p_4-p_2$, the difference of two physical momenta. Whenever the particles deflect into the chosen caps with nonzero amplitude, a single matrix element of $C$ gives the entire amplitude~\cite{CDJ}.
+
+Suppose we have determined the complete celestial decomposition of $C\vac$. Every coefficient vanishes. Which of these coefficients could tell us how the second particle scatters?
+
+On a common invariant domain we can multiply $C\vac=0$ on the left. We cannot infer that $CA_2\vac=0$. Thus multiplication need not descend to vacuum equivalence classes. Even without such a domain, the two vacuum vectors fail to determine the form~\eqref{mixed}~\cite[Secs.~SIII~A--B]{SM}.
+
+In particular, decomposing the state created by a product need not determine the OPE of that product inside a higher-point function.
+
+\subsection{What is required of crossing?}
+
+KP envisage imposing the Euclidean crossing equations on celestial correlators~\cite[p.~44]{KP}.
+
+\begin{definition}[Celestial crossing]\label{def:celcross}
+The OPE decompositions of the same four-point function in different channels must agree on their common domain, with the corresponding permutations of external labels and pairings of intermediate representations~\cite[Eq.~(2.14)]{Gadde}. Schematically,
+\begin{equation}
+ \mathcal G_{12|34}=\mathcal G_{23|14}.
+\end{equation}
+For distributions we require equality on a common space of tests.
+\end{definition}
+
+Changing the association of a product need not involve interchanging two asymptotic operators. We have just seen that interchanging them can cost an entire scattering amplitude.
+
+In radial quantisation we obtain a conformal block expansion by inserting a complete set of states between two pairs of operators. Can we do likewise with the scattering states? Which four-momentum would an intermediate state carry if we paired an incoming particle with an outgoing one?
+
+Keep the incoming and outgoing signs fixed. Suppose translation covariance assigns the intermediate state the total signed four-momentum of the pair. In the $(13)$ channel a causal transfer requires $p_3=cp_1$. For $M^2=(p_1+p_2)^2>0$, momentum conservation gives
+\begin{equation}
+ 0=p_4^2=[p_2+(1-c)p_1]^2=(1-c)M^2 .
+\end{equation}
+Thus $p_3=p_1$. Already a resolution of this channel by physical states with real four-momenta excludes deflection. The $(14)$ channel would require $p_4=p_1$. A single labelled kernel admitting both resolutions has no timelike support~\cite[Sec.~SIII~C]{SM}.
+
+KP do not require real causal intermediate momenta. A decomposition of the physical two-particle Hilbert space therefore leaves open which representations to insert in the mixed channels and how to pair them. Analytic continuation and representations admitting spacelike exchange remain possibilities~\cite{Chang}.
+
+\subsection{Rearranging the four external particles}
+
+Suppose we supply the entire two-to-two scattering operator $S_{22}$ and relinquish the requirement of causal intermediate momenta. Can we at least change the pairing continuously in the scattering Hilbert norms?
+
+Allow forward scattering and subtract the free contribution~\cite{Cross}. Put $T=I-S_{22}$ and pair each incoming leg with an outgoing one,
+\begin{equation}
+ X=\ket{f_1}\bra{f_3},\qquad Y=\ket{f_2}\bra{f_4}.
+\end{equation}
+Then
+\begin{equation}\label{matrixunit}
+\begin{aligned}
+ \mathfrak B_T(X,Y)&:=\tr[T(X\otimes Y)]\\
+ &=\bra{f_3\otimes f_4}T\ket{f_1\otimes f_2}.
+\end{aligned}
+\end{equation}
+For identical bosons extend $T$ by zero on the antisymmetric sector. With the usual Fock normalisation the amplitude~\eqref{mixed} is then $-2\mathfrak B_T(X,Y)$~\cite[Sec.~SIII~D]{SM}.
+
+Under $\mathcal H_1\widehat\otimes\overline{\mathcal H_1}\simeq\mathcal S_2(\mathcal H_1)$ the Hilbert tensor norm of each new pair is the Hilbert--Schmidt norm.
+
+\begin{definition}[Bounded rearrangement]\label{def:realign}
+The rearrangement $(12),(34)\mapsto(13),(24)$ is bounded if a single constant $C_0$ gives
+\begin{equation}\label{realign}
+ |\mathfrak B_T(X,Y)|
+ \le C_0\|X\|_{\rm HS}\|Y\|_{\rm HS}
+\end{equation}
+for all smooth finite-rank one-particle operators $X,Y$ of hard momentum support.
+\end{definition}
+
+Why require this estimate? Suppose the new pairs determined intermediate Hilbert-space vectors through bounded linear maps $L,R$, with
+\begin{equation}\label{pairmaps}
+ \mathfrak B_T(X,Y)=\langle L\overline X\mid RY\rangle .
+\end{equation}
+Equation~\eqref{realign} would follow from Cauchy--Schwarz. This is an additional requirement on a proposed realisation of crossing.
+
+For four individual packets \Eq{realign} follows already from the boundedness of $T$. Does it survive arbitrary superpositions of the new pairs?
+
+\begin{theorem}[Quantitative obstruction to bounded rearrangement]\label{thm:realign}
+Let $S_{22}\ne I$ be a contraction on a massless scalar pair commuting with common spacetime translations. On two fixed separated hard momentum patches there are smooth positive contractions $X_R,Y_R$, each supported on the square of its respective patch and of rank $O(R^3)$, such that
+\begin{equation}\label{realignlower}
+ |\mathfrak B_T(X_R,Y_R)|\ge cR^4,\qquad c>0,
+\end{equation}
+for all sufficiently large $R$. In particular,
+\begin{equation}\label{realignratio}
+ \frac{|\mathfrak B_T(X_R,Y_R)|}
+ {\|X_R\|_{\rm HS}\|Y_R\|_{\rm HS}}\ge c'R .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $B=\operatorname{Re}T$. Contractivity gives
+\begin{equation}
+ 2B-T^\dagger T=I-S_{22}^\dagger S_{22}\ge0.
+\end{equation}
+By positivity and density we can therefore choose a smooth product packet $g$ on separated patches with $\langle g,Bg\rangle>0$. Translate both particles by the same four-vector $a\in[-R,R]^4$. Every translate $g_a$ has the same expectation.
+
+The total four-momentum of two nonparallel massless particles has four independent components. Its density for $g$ is bounded, so four-dimensional Plancherel gives
+\begin{equation}
+ \int_{[-R,R]^4}\dd^4a\,\ket{g_a}\bra{g_a}\le C_1 I
+\end{equation}
+uniformly in $R$. Either particle has only three independent momentum coordinates. Fourier truncation approximates all these translates to sufficiently small fixed error with $O(R^3)$ modes on either leg~\cite[Sec.~SIII~D]{SM}. For the resulting positive contraction $Q_R=X_R\otimes Y_R$,
+\begin{equation}
+ c_1R^4\le\int_{[-R,R]^4}\dd^4a\,
+ \langle Q_Rg_a,BQ_Rg_a\rangle
+ \le C_1\tr(BQ_R).
+\end{equation}
+Now $\tr(BQ_R)=\operatorname{Re}\tr(TQ_R)$, whereas the product of the Hilbert--Schmidt norms grows at most as $R^3$.
+\end{proof}
+
+We have used neither elastic unitarity nor any particular form of the interaction. The two maps in \Eq{pairmaps} cannot both be bounded, even after passing to a unitarily normalised celestial basis on each leg. A distributional pairing or a stronger topology remains possible.
+
+\subsection{How much regularity is required?}
+
+Must the scattering amplitude itself be singular? Suppose the kernel of $T$ is
+\begin{equation}\label{regularamp}
+ \delta^{(4)}(p_1+p_2-p_3-p_4)\,\mathcal M
+\end{equation}
+with $\mathcal M$ locally bounded on the hard timelike conservation surface and no further distributional terms. Absorb the one-particle measure densities into the momentum kernels and write $\|X\|_s=\|K_X\|_{H^s(\R^6)}$. Thus $\|X\|_0=\|X\|_{\rm HS}$.
+
+\begin{theorem}[Sharp regularity threshold]\label{thm:sharp}
+Under the hypotheses of Theorem~\ref{thm:realign} and \Eq{regularamp}, let $s,t\ge0$. The estimate
+\begin{equation}\label{sobolevpair}
+ |\mathfrak B_T(X,Y)|\le C_K\|X\|_s\|Y\|_t
+\end{equation}
+holds on every compact hard momentum region $K$ away from collinear incident configurations, with a region-dependent constant, if and only if
+\begin{equation}\label{thresholdpair}
+ s+t\ge1.
+\end{equation}
+On any such region with spatial momentum transfer bounded away from zero the Hilbert--Schmidt norms suffice.
+\end{theorem}
+\begin{proof}
+The cutoffs of Theorem~\ref{thm:realign} cost at most $O(R^{3/2+s})$ and $O(R^{3/2+t})$ in these norms. Equation~\eqref{sobolevpair} would therefore require $R^4\lesssim R^{3+s+t}$.
+
+Conversely, write $\vec p_1=\vec p$, $\vec p_2=\vec k$ and $\vec q=\vec p_1-\vec p_3=\vec p_4-\vec p_2$. Energy conservation equates the two transfers
+\begin{equation}
+ |\vec p|-|\vec p-\vec q|=|\vec k+\vec q|-|\vec k|.
+\end{equation}
+At fixed $\vec q\ne0$ put $r=|\vec k|$, $r'=|\vec k+\vec q|$. Taking $\vec q$ as polar axis gives
+\begin{equation}
+ \dd^3k=\frac{rr'}{|\vec q|}\,\dd r\,\dd r'\,\dd\phi .
+\end{equation}
+The delta function fixes $r'-r$. On either leg the density of transferred energies is consequently bounded by a constant times $1/|\vec q|$~\cite[Sec.~SIII~E]{SM}.
+
+Put $F_{\vec q}(\vec p)=K_X(\vec p,\vec p-\vec q)$ and $G_{\vec q}(\vec k)=K_Y(\vec k,\vec k+\vec q)$. Cauchy--Schwarz on the conservation surface gives
+\begin{equation}\label{weighted}
+ |\mathfrak B_T(X,Y)|
+ \le C_K\int\frac{\dd^3q}{|\vec q|}\,
+ \|F_{\vec q}\|_2\|G_{\vec q}\|_2 .
+\end{equation}
+For $s+t=1$ split the weight as $|\vec q|^{-s}|\vec q|^{-t}$ and apply Cauchy--Schwarz and the fractional Hardy inequality in $\vec q$~\cite[Sec.~SIII~F]{SM}. Higher orders follow by inclusion. Away from zero transfer Cauchy--Schwarz alone suffices.
+\end{proof}
+
+Where did we lose a derivative? Since
+\begin{equation}
+ \big||\vec p|-|\vec p-\vec q|\big|\le|\vec q|,
+\end{equation}
+the range of transferred energies shrinks to zero with $|\vec q|$. Its density can consequently grow as $1/|\vec q|$, even for a smooth reduced amplitude. All four particles may remain hard. It is the momentum transfer that becomes small.
+
+The proof requires only one derivative in the momentum transfer, shared between the two kernels. Expressing this regularity in celestial variables requires transporting the norms through the celestial transform.
+
+A unitary two-particle model with only an $s$-wave phase shift attains the threshold and deflects particles~\cite[Sec.~SIII~G]{SM}. No assumption of a local field theory enters this example.
+
+Return now to the four disjoint caps of Theorem~\ref{thm:second}. For a regular amplitude the rearrangement is bounded there. Yet $C$ and $C^\dagger$ both annihilate the vacuum even when the particles deflect. Conversely, even the two-particle operator $S_{22}=\mathrm e^{\mathrm i\alpha}I$, with $\mathrm e^{\mathrm i\alpha}\ne1$, violates the Hilbert--Schmidt estimate without deflecting either particle.
+
+To reconstruct a celestial OPE we must specify which matrix elements determine its coefficients and in which sense the expansion converges. Answering either question leaves the other open.
+
+\section{What a supertranslation measures}
+A supertranslation shifts retarded time along each null generator of $\Scri^+$ according to $u\mapsto u+f(z,\bar z)$, with $f$ a smooth real function on $\CS$. We also write $f(\vec{n})$ for its value at $(z,\bar z)$. If $f$ vanishes near both beams, both particle contributions $E_i f(\vec{n}_i)$ vanish. Gravitational memory, the permanent change in the asymptotic shear, can still contribute to the charge~\cite{ACL,CL,PSamp}.
+
+Take a strongly continuous unitary representation of the standard BMS group on a separable Hilbert space. Assume a covariant joint spectral measure for the supertranslation charges. An outcome is a real distribution $\charge$ on the sphere. For a shift $f$ the charge is the number $\charge[f]$ and $U(f)$ acts by $\mathrm{e}^{\mathrm{i}\charge[f]}$. The state assigns probabilities to sets of profiles $\charge$. We assume neither bounds on statistical moments nor positivity for general $f\ge0$. For translations $\charge[1]=P^0\ge0$ and $\charge[n_i]=P^i$, where $n_i$ are the Cartesian components of $\vec{n}$.
+
+For timelike $P^\mu$ let $M=\sqrt{P^\mu P_\mu}$. At $P^\mu=(M,\vec{0})$ rotation invariance of the charge would give $\charge=M\,\dd\Omega/(4\pi)$ by averaging $f$. Let $B_P$ boost $(M,\vec{0})$ to $P^\mu$ without rotation and put $f_P=B_P^{-1}f$. Write $(B_P^{-1})^\mu{}_\rho q^\rho(\vec{n})=d\,q^\mu(\vec{n}')$, where $d=P^\mu q_\mu(\vec{n})/M$. Then $f_P(\vec{n}')=f(\vec{n})/d$ and $\dd\Omega'=d^{-2}\dd\Omega$. Hence~\cite{CampL,Camp,BH}
+\begin{equation}
+ L_P[f]=\frac M{4\pi}\int\dd\Omega\,f_P
+ =\frac{M^4}{4\pi}\int\dd\Omega_{\vec{n}}\,\frac{f(\vec{n})}{[P^\mu q_\mu(\vec{n})]^3}.
+ \label{collect}
+\end{equation}
+We call the charge \emph{collective} if at fixed $P$ it equals $L_P[f]$ for every $f$, independently of beam direction and helicities~\cite{Mol}. If $f\ge0$ is supported away from both beams and is positive somewhere, then $L_P[f]>0$. Let $E_{\col}$ project onto $\charge=L_P$.
+
+Can a supertranslation confined to a cap give a whole packet the same phase? Let $\ket{w}$ be a nonzero normalisable timelike packet with finitely many spins $j$ at almost every momentum. For every $f\ne0$,
+\begin{equation}
+ \bigl|\bra{w}U(f)\ket{w}\bigr|<\langle w\vert w\rangle .
+ \label{noeig}
+\end{equation}
+Saturation would require a common phase $\mathrm{e}^{\mathrm{i}\alpha}$. In the centre-of-momentum frame the charge $\charge_0$ satisfies $\charge_0[f_P]=\charge[f]$. At almost every $P$ the finite spin content makes the rotation orbit analytic. By covariance the phase then persists almost surely for every rotation of $f_P$~\cite[Sec.~SIV~A]{SM}. Thus $\charge_0[Rf_P]$ varies continuously in $\alpha+2\pi\mathbb Z$. Since the rotation group is connected, this function is constant and equals its average $L_P[f]$. Yet even the collective phase $\mathrm{e}^{\mathrm{i}L_P[f]}$ varies on every set of positive mass-shell measure.
+
+\section{Spin after a supertranslation}
+Take two gravitons of equal helicity in an $s$ wave. In their centre-of-momentum frame each has energy $M/2$. For beams along $\pm\vec{m}$ suppose the charge comes entirely from the particles~\cite{DH},
+\begin{equation}
+ \charge_{\mathrm{part}}[f](\vec{m})=\tfrac M2[f(\vec{m})+f(-\vec{m})] .
+ \label{pair}
+\end{equation}
+In the $s$ wave the mean of $\charge_{\mathrm{part}}[f]$ equals $L_{(M,\vec{0})}[f]$ for every $f$. For the quadrupole $f(\vec{n})=P_2(n_3)=(3n_3^2-1)/2$ the charge variance is $M^2/5$ in Eq.~\eqref{pair} and zero for a collective charge. The latter preserves $j=0$, whereas $\mathrm{e}^{\mathrm{i}tMP_2(m_3)}$ mixes partial waves of different total angular momentum $j$~\cite{BH}. How many must we retain?
+
+A rotation through $r/t$ probes the angular derivative of the charge since the strength $t$ of the shift cancels the small angle. Fix a Poincar\'e subgroup. Let $X_i f_P$ denote the variation of $f_P$ under an infinitesimal rotation about axis $i$ in the centre-of-momentum frame. For a normalised timelike packet $\ket{w}$, the spin in $\ket{w_t}=U(tf)\ket{w}$ obeys
+\begin{equation}
+ \frac{j+1/2}{|t|}\ \xrightarrow[|t|\to\infty]{\text{in distribution}}\
+B_f=\left(\sum_{i=1}^3|\charge_0[X_i f_P]|^2\right)^{1/2}.
+ \label{spin}
+\end{equation}
+Sample $P$ and the full charge jointly in $\ket{w}$ and evaluate $B_f$ in the corresponding centre-of-momentum frame.
+
+Average $V(R)$ for rotations through $r/t$ about a uniformly distributed axis $\vec{n}$. At spin $j$ this gives the normalised character $\sinc((j+1/2)r/t)/\sinc(r/(2t))$, where $\sinc x=\sin x/x$ and $\sinc 0=1$. At each momentum, covariance gives
+\begin{equation}\label{conjugation}
+ U(-tf_P)V(R)U(tf_P)=U(t(Rf_P-f_P))V(R).
+\end{equation}
+As $|t|\to\infty$, $V(R)$ tends strongly to the identity and $t(Rf_P-f_P)$ tends smoothly to $r\sum_i n_i X_i f_P$. Averaging the limiting phase gives $\sinc(rB_f)$. By bounded convergence $\E_{w_t}\sinc(r(j+1/2)/|t|)\to\E_w\sinc(rB_f)$. These are characteristic functions of vectors with the indicated lengths and uniform directions in $\R^3$. L\'evy's theorem followed by taking lengths gives Eq.~\eqref{spin}.
+
+For the quadrupole in our $s$ wave, $x=|m_3|$ is uniform on $[0,1]$ and $B_f/M=3x\sqrt{1-x^2}$. This exceeds $a$ on an interval of width $\sqrt{1-2a/3}$, so for $0\le a\le3/2$,
+\begin{equation}
+ \lim_{|t|\to\infty}\PP\{j\le aM|t|\}=1-\sqrt{1-2a/3}.
+ \label{example}
+\end{equation}
+The smallest spin cut-off discarding at most $\epsilon$ of the probability is asymptotic to $\tfrac32(1-\epsilon^2)M|t|$ for $0<\epsilon<1$.
+
+Choose a real analytic $f$ with a nonzero harmonic of degree $l\ge2$. For $J_t\to\infty$ with $J_t/|t|\to0$, the probability of measuring $j\le J_t$ after the shift tends to the probability of $\charge=L_P$ in $\ket{w}$,
+\begin{equation}
+ \lim_{|t|\to\infty}\|\Pi_{j\le J_t}\ket{w_t}\|^2
+ =\|E_{\col}\ket{w}\|^2 .
+ \label{cut}
+\end{equation}
+For odd $f$ the terms in Eq.~\eqref{pair} cancel since $f(-\vec{m})=-f(\vec{m})$. Yet for $f$ as in Eq.~\eqref{cut} and almost every $P$, $f_P$ has a nonzero projection onto each spherical harmonic subspace of degree $l\ge2$. Rotation averaging gives $\PP_w(B_f=0)=\|E_{\col}\ket{w}\|^2$ (Appendix~\ref{lowproof}).
+
+\section{Deflection of two gravitons}
+Can two gravitons deflect if we prepare each with its own field? Suppose that adding the field preserves scalar products between graviton wave packets. Translating, rotating or boosting a packet before preparation must give the same state as doing so afterwards. Hence $p^\mu=E q^\mu(z,\bar z)$ labels the total four-momentum, field included.
+
+For almost every graviton momentum $p^\mu$, assume that $\charge$ belongs to $H^{-5/2}(S^2)$ with conditional probability one. This allows both $E\delta_{\vec{n}}$ and the double divergence of square-integrable memory~\cite{PSamp,KM}. Lorentz transformations fixing $p^\mu$ preserve the probability distribution of the full charge for an unpolarised graviton. Under these hypotheses $\charge=E\delta_{\vec{n}}$ almost surely for either helicity~\cite{Mol,SM}.
+
+If the pair acquires the product of the one-graviton phases, Eq.~\eqref{pair} gives its full charge. Separate Mellin integrals do not imply this. Taking $f_{ik}(\vec{n})=n_i n_k$ gives the matrix $\charge[f_{ik}]=M\,m_i m_k$. Its eigenspace for eigenvalue $M$ is the line through $\pm\vec{m}$, the unoriented beam axis. A bounded scattering map $S$ conserving all supertranslation charges cannot change that axis between such preparations, even with other channels open.
+
+We can dispense with factorisation. On each side assume that a shift supported away from the newly added graviton commutes with its creation operator on the one-graviton state already prepared.
+
+In the packets $\ket{w_{\rm in}}$ and $\ket{w_{\rm out}}$, let the individual graviton directions lie in disjoint sets of incoming and outgoing caps on $\CS$. Choose a smooth $f$ equal to one near both incoming beams and zero near both outgoing beams. Since $f-1$ vanishes near the incoming beams, $U(\tau(f-1))$ leaves the first graviton unchanged and commutes past the creation of the second on that state. Restoring the constant shift gives $U(\tau f)\ket{w_{\rm in}}=\mathrm{e}^{\mathrm{i}\tau H}\ket{w_{\rm in}}$. Similarly $U(\tau f)\ket{w_{\rm out}}=\ket{w_{\rm out}}$~\cite[Sec.~SV~B]{SM}. By conservation $\bra{w_{\rm out}}S\mathrm{e}^{\mathrm{i}\tau H}\ket{w_{\rm in}}$ is independent of $\tau$. Averaging over $\tau$ gives
+\begin{equation}
+ \bra{w_{\rm out}}S\ket{w_{\rm in}}
+ =\bra{w_{\rm out}}S E_H(\{0\})\ket{w_{\rm in}} .
+ \label{spectator}
+\end{equation}
+If $\ket{w_{\rm in}}$ has no zero-energy component, the deflection amplitude vanishes. We need no supertranslation-invariant vacuum.
+
+\section{The Einstein limit}\label{sec:einstein}
+Does the Einstein amplitude require a collective charge? Take the usual two-graviton Bose representation on a closed BMS-invariant subspace with only momenta and helicities as state labels. Fix one invariant mass $M>0$ at which all bounded scattering maps $S_G$ in the family are specified. On the future mass shell $P^\mu P_\mu=M^2$ require $U_G^{\rm out}(h)S_G=S_GU_G^{\rm in}(h)$ for every BMS transformation $h$.
+
+Fix incoming and outgoing helicity frames as Newton's constant $G$ varies. At $P^\mu=(M,\vec{0})$ smear the kernel of
+\begin{equation}
+ A_G=(S_G-1)/(\mathrm{i}G),\qquad G\to0^+ ,
+ \label{limit}
+\end{equation}
+with a smooth test of the incoming and outgoing beam directions $\vec{m},\vec{m}'$. Require convergence to the Einstein Born kernel smeared with the same test. A tree calculation at fixed infrared regulator cannot establish this limit once the regulator is removed.
+
+First suppose the supertranslation charge and beam-axis projections commute on each side. The BMS actions may differ and depend on $G$. Tests supported where $\vec{m}'\ne\pm\vec{m}$ suffice since the identity kernel is supported on coincident axes.
+
+At a given axis the four helicity configurations allow only finitely many joint charge values. The connected group of rotations about the axis fixes each value. A charge common to two distinct axes would be rotation invariant. Thus a nonuniform charge determines its axis. This assignment is measurable on the finitely many compact orbits of the charge values at a reference axis (Appendix~\ref{lowproof}). For separated axes conservation of supertranslation charge gives
+\begin{equation}
+ A_G(\vec{m}',\vec{m})=E_{\col,G}^{\rm out}(\vec{m}')A_G(\vec{m}',\vec{m})E_{\col,G}^{\rm in}(\vec{m}).
+ \label{factor}
+\end{equation}
+
+Use $\mathsf s,\mathsf t,\mathsf u$ for the Mandelstam variables. Up to invertible changes of frame and a common factor proportional to $1/(\mathsf s\mathsf t\mathsf u)$, the Born matrix has equal-helicity entries $\mathsf s^4,\mathsf s^4$ and mixed-helicity block~\cite{Blas}
+\begin{equation}
+ \begin{pmatrix} \mathsf u^4&\mathsf t^4\\ \mathsf t^4&\mathsf u^4\end{pmatrix},
+ \qquad \mathsf t=-\mathsf s\sin^2(\theta/2),\quad \mathsf u=-\mathsf s\cos^2(\theta/2),
+ \label{born}
+\end{equation}
+where $\mathsf s=P^\mu P_\mu=M^2$ and $\cos\theta=\vec{m}'\cdot\vec{m}$. The displayed block has determinant $\mathsf u^8-\mathsf t^8$. It vanishes at $\theta=\pi/2$, but the full Born matrix has rank four for generic $0<\theta<\pi$.
+
+Suppose either collective projection had rank below four along a sequence $G\to0^+$. Pass to a subsequence with that rank fixed and both projections converging at a reference axis. Rotations transport convergence smoothly to local frames. By equicontinuity on tests of fixed compact support, Eq.~\eqref{factor} passes to the distributional limit. The Born matrix would factor through a proper subspace, contradicting its generic rank. At this $M$, for all sufficiently small $G>0$, the full supertranslation charge is \emph{exactly}~$L_P$ on both sides.
+
+If charge and axis projections need not commute, assume the same BMS action on both sides, independent of $G$. Require convergence also on tests meeting $\vec{m}'=\pm\vec{m}$, to a distribution extending the Born kernel there. A nonuniform charge orbit would force the limiting matrices to share an eigenvalue at all sufficiently large even spins. The forward singularity produces a logarithm of spin in each helicity channel. No invariant contact terms at $\vec{m}'=\pm\vec{m}$ can restore a common eigenvalue (Appendix~\ref{rigidity}). Again only the collective charge remains. With tests restricted to separated axes, unitary examples reproduce the Born limit while retaining a nonuniform supertranslation charge at arbitrarily large even spins~\cite{SM}.
+
+\section{Supertranslation charge away from the beams}
+Does $\charge=L_P$ mean that the soft contribution vanishes? Donnay and Herfray~\cite{DH} define the soft part of the total supermomentum by subtracting $L_P$, the hard supermomentum associated with $P=p_1+p_2$. Under either set of hypotheses $\charge-L_P=0$ almost surely. In the memory balance law we subtract instead the sum of the two particle charges~\cite{PSamp}. For nonparallel beams this sum differs from $L_P$~\cite{BH,DH}. In the centre-of-momentum frame
+\begin{equation}\label{gravremainder}
+ \charge-\charge_{\mathrm{part}}
+ =\frac{M}{4\pi}\,\dd\Omega
+ -\frac M2\bigl(\delta_{\vec m}+\delta_{-\vec m}\bigr).
+\end{equation}
+This difference vanishes on $1,n_1,n_2,n_3$. Yet for nonzero $f\ge0$ supported away from both beams it gives $L_P[f]>0$. If the first graviton alone gives zero, adding the second must change the charge in this patch.
+
+Whether a physical field can supply this difference remains open. If the full charge must dominate the radiative contribution for all $f\ge0$~\cite{MolEnergy}, beams along $\pm\vec{e}_3$ already give $M$ on $n_3^2$ whereas the collective value is $M/3$. Positivity of $H$ alone imposes no such inequality.
+
+Additional memory states at fixed momenta and helicities~\cite{Prabhu} can invalidate the multiplicity arguments. We can still determine the probability that the charge is collective by measuring spin. Take a normalised timelike packet and a real analytic $f$ with a nonzero harmonic of degree $l\ge2$. After the supertranslation $tf$, measure the probability of finding $j\le J_t$. As $|t|\to\infty$, let $J_t\to\infty$ with $J_t/|t|\to0$. By \Eq{cut} this probability tends to that of $\charge=L_P$ in the original packet.
+
+If a measurable set of supertranslation charge profiles has probability one in the incident state and zero in the outgoing state, conservation forbids the transition. When the distributions overlap, how large can the deflection amplitude be?
+
+\section{Conclusions and outlook}
+Consider two free massless scalars travelling in different directions. Each creation operator satisfies vacuum locality along the generators of $\Scri^+$. Can we expand their product in celestial primaries satisfying the same condition?
+
+Let $A_1,A_2$ be the two smeared creation operators and $\ket{\psi}$ a nonzero projection of $A_1A_2\vac$ onto an interval of positive invariant masses. We have
+\begin{equation}\label{conclusionproduct}
+ \bra{\psi}A_1A_2\vac=\|\psi\|^2>0 .
+\end{equation}
+Yet for every principal-series primary satisfying the hypotheses of Theorem~\ref{thm:support},
+\begin{equation}\label{conclusionprimary}
+ \bra{\psi}\mathcal O[\varphi]\vac=0 .
+\end{equation}
+Suppose now that we expand the product $A_1A_2$ in a superposition of single celestial primaries, as proposed by Kulp and Pasterski~\cite{KP}. To reproduce \Eq{conclusionproduct}, at least one of the intermediate primaries must have a nonzero amplitude for creating our two-particle packet. But \Eq{conclusionprimary} excludes precisely this possibility if every intermediate primary satisfies vacuum locality. Thus, although each of the two original creation operators satisfies vacuum locality, the primaries appearing in their OPE cannot all do so. We encounter this difficulty already in the free theory.
+
+Kulp and Pasterski envisage two prescriptions for identifying the two-particle operators in this expansion. In the first we retain the continuous spectrum obtained by decomposing the two-particle Hilbert space into Lorentz representations. Our results leave this decomposition intact. What, then, does the celestial point labelling an intermediate primary denote?
+
+For a massless particle it tells us along which generator the particle reaches $\Scri^+$. For a pair of positive invariant mass it labels a harmonic on the mass hyperboloid. We can confine the total three-momentum of a scalar packet to an arbitrarily narrow cone. Yet for a nonzero packet of finite mean energy at fixed positive invariant mass, the independent coefficients have support on the entire sphere at almost every principal-series dimension (Theorem~\ref{thm:celestial}). Associating an operator with a primary state through Eq.~(3.8) of Ref.~\cite{KP} does not suffice to localise it along a generator of $\Scri^+$.
+
+In their second prescription Kulp and Pasterski propose to read off the dimensions of the exchanged two-particle operators from the poles of the OPE kernel. For two massless scalars of dimensions $\Delta_i=1+\mathrm{i}\lambda_i$, put $\delta=\lambda_1-\lambda_2$. Their Eq.~(3.56) places the first poles at $1\pm\mathrm{i}\delta$, on the very contour we wish to deform. Using the scalar shadow of dimension $2-\Delta$, we find instead
+\begin{equation}
+ \Delta=2+2k\pm\mathrm{i}\delta,\qquad k=0,1,\ldots,
+\end{equation}
+in agreement with the scalar block of Guevara~\cite{Guevara}.
+
+Correcting the positions of the poles leaves a further difficulty. We have constructed real analytic packets with all energy moments finite for which every residue vanishes. As far as the residues are concerned, these packets are indistinguishable from the zero packet. Yet their overlap with the pair is strictly positive. The entire answer remains on the displaced contour. Which scattering amplitudes can we recover if we restrict the probes so as to discard this contribution?
+
+Suppose we retain the entire continuous multiparticle spectrum. Would associating a celestial operator with the state it creates from the vacuum, as in Eq.~(3.8) of Ref.~\cite{KP}, suffice to reconstruct its action on other states?
+
+Consider a massless particle travelling in a given direction. Can it be deflected in the vacuum? Conservation of four-momentum forbids it. Let $A_1$ create the incident particle and $B_3$ annihilate an outgoing particle in a disjoint angular region. We have
+\begin{equation}\label{conclusioncommutator}
+ [B_3,A_1]\vac=0 .
+\end{equation}
+Its adjoint also annihilates the vacuum. Even knowing both vacuum vectors leaves the commutator indistinguishable from the zero operator. Every coefficient in the celestial decomposition of this state vanishes.
+
+Introduce now a second particle. Choose the two incoming and two outgoing wave packets in four disjoint angular regions. The two can exchange momentum and emerge in different directions. The amplitude for this deflection is precisely a matrix element of the same commutator between one-particle states,
+\begin{equation}\label{conclusionmixed}
+ \bravac B_4B_3A_1A_2\vac=\bravac B_4[B_3,A_1]A_2\vac .
+\end{equation}
+The products $B_3A_1$ and $A_1B_3$ create the same state from the vacuum, as do their adjoints. Inserted between the two one-particle states, one ordering gives the entire amplitude and the other gives zero. No enlargement of the celestial spectrum can recover the distinction from their vacuum vectors.
+
+Suppose nevertheless that we know every scattering amplitude. We have combined the two incoming particles, labelled 1 and 2, and the two outgoing particles, labelled 3 and 4. Can we describe the same amplitude by combining particles $(1,3)$ and $(2,4)$ instead? The first of these new pairs carries the momentum transferred in the collision. Whenever particle 3 emerges in a direction different from that of particle 1, this momentum is spacelike.
+
+Suppose we dispense altogether with the requirement that the intermediate states carry physical four-momenta. Subtract the overlap of the incoming and outgoing packets which would remain even in the absence of interactions. Can we recover the remaining amplitude by assigning a vector to each new pair and taking their scalar product?
+
+For four individual packets the bound which would follow from Cauchy--Schwarz holds already by unitarity. The difficulty arises upon superposition. Whenever two-particle scattering differs from free propagation and respects spacetime translations, we can make the magnitude of the pairing grow at least as $n^{1/3}$ with at most $n$ product wave packets in each new pair, whilst keeping both pairs normalised (Theorem~\ref{thm:realign}). The two assignments cannot both be linear and continuous in the Hilbert norms of the pairs.
+
+Even a smooth amplitude multiplying the four-momentum conservation delta function exhibits this difficulty. All four particles may remain hard. As the spatial momentum transfer tends to zero, the range of transferred energies shrinks to zero with it. For a locally bounded amplitude multiplying the delta function, precisely one derivative in the transferred three-momentum, shared between the two wave functions, restores continuity on all compact hard regions of positive invariant mass (Theorem~\ref{thm:sharp}).
+
+Return now to our four disjoint angular regions. For hard packets the momentum transfer is bounded away from zero and no additional regularity is required. Yet the two vacuum vectors still fail to distinguish the two orderings of the operators.
+
+Which matrix elements determine the celestial OPE? In which sense does its expansion converge? Both questions arise if we are to impose the Euclidean crossing equations envisaged by KP.
+
+In gravity we can ask what happens to the supertranslation charge when we add the second particle. Consider two gravitons of energy $M/2$ travelling in opposite directions $\pm\vec{m}$ in their centre-of-momentum frame. Suppose each contributes its energy along its direction of motion and these contributions exhaust the charge. For a smooth weight $f$ on the celestial sphere we would have
+\begin{equation}\label{conclusionbeams}
+ \charge[f]=\frac M2\bigl[f(\vec{m})+f(-\vec{m})\bigr].
+\end{equation}
+
+Can the two gravitons deflect? Take the incident beams along the third axis and let $\theta$ be the scattering angle. Whatever the value of $\theta$, the total four-momentum remains $(M,\vec{0})$. Choose now $f(\vec{n})=n_3^2$, where $n_3$ is the third component of the unit vector $\vec{n}$. We obtain
+\begin{equation}\label{conclusionangle}
+ \charge_{\mathrm{in}}[f]=M,\qquad
+ \charge_{\mathrm{out}}[f]=M\cos^2\theta .
+\end{equation}
+Conservation requires $\theta=0$ or $\pi$. We may interchange the two gravitons, but we cannot change the beam axis.
+
+Gravitational memory can compensate for the change in the particle contributions~\cite{StromingerIR,PSamp}. Conservation tells us how much these gravitational contributions must differ between the incoming and outgoing states. What value must the full charge have on either side of the collision?
+
+Consider a BMS-invariant two-graviton sector with no additional state labels at fixed momenta and helicities. Suppose that the full supertranslation charge is conserved and can be measured simultaneously with the beam axis.\footnote{For bounded scattering maps intertwining the BMS actions, we require $(S_G-I)/(\mathrm{i}G)$ to converge to the Einstein Born kernel on smooth tests supported away from coincident beam axes, in fixed helicity frames. We can dispense with simultaneous measurability if the incoming and outgoing BMS representations coincide, are independent of $G$, and convergence holds also on tests meeting the coincident axes, to a distribution extending the Born kernel. See \hyperref[sec:einstein]{\emph{The Einstein limit}}.} Agreement with the Einstein deflection amplitude then requires
+\begin{equation}\label{conclusioncollective}
+ \charge[f]=\frac{M}{4\pi}\int_{\CS}\dd\Omega\,f
+\end{equation}
+with probability one, at fixed $M>0$ and for all sufficiently small $G>0$. We have required agreement with Einstein gravity only to first order in $G$. The restriction on the charge is exact.
+
+How can we distinguish a charge concentrated along the two beams from one uniformly distributed over the sphere? Measuring the total four-momentum will not suffice. The weights $1,n_1,n_2,n_3$ give $M,0,0,0$, respectively, for either distribution. The weight $n_3^2$, however, also measures a quadrupole. For the incident beams along the third axis the particle contribution gives $M$. The uniform distribution gives $M/3$, whatever the orientation of the beams.
+
+Choose now a patch of sky, as small as we please, traversed by neither the incoming nor the outgoing gravitons. For a supertranslation supported in this patch the conservation law requires the gravitational contributions on the two sides to agree. Could both vanish?
+
+For every smooth nonzero $f\ge0$ supported in the patch, \Eq{conclusioncollective} gives a strictly positive charge. If the charge of a single graviton is confined to its ray, preparing the second must already change the charge in this patch. The subsequent scattering conserves it.
+
+This leaves us with an open problem. Can a physical gravitational field supply the difference between Eqs.~\eqref{conclusionbeams} and~\eqref{conclusioncollective} while leaving the total four-momentum unchanged? We have determined the required angular distribution of this contribution. We have yet to establish whether it can be realised. If states of the same momenta and helicities can be distinguished by their gravitational memory, the multiplicity arguments leading to \Eq{conclusioncollective} must themselves be re-examined.
+
+We began by asking what the position of a celestial operator tells us about the state it creates. Already for two free scalars the localisation of each creation operator along a null generator does not extend to all the intermediate primaries in their OPE. In gravity we can express the difficulty without reference to the celestial OPE. Suppose a single graviton carries its full supertranslation charge along its direction of motion. Under our hypotheses, agreement with Einstein gravity requires the preparation of a second graviton to change the charge even along generators of $\Scri^+$ traversed by neither particle. The required contribution must already be present in the incoming state.
+
+\section*{Acknowledgments}
+OpenAI's ChatGPT was used in developing and checking the arguments, consulting the literature and drafting this manuscript.
+\section*{Data availability}
+No research data were generated or analysed in this theoretical work.
+
+\begin{thebibliography}{99}
+\addtolength{\baselineskip}{-0.35pt}
+\rightskip=0pt plus 2em\relax
+\bibitem{GHP} A.~Guevara, Y.~Hu and S.~Pasterski, Multiparticle contributions to the celestial OPE, \arx{2402.18798}.
+\bibitem{CP} M.~Calkins and M.~Pate, Multi-particle celestial operator product expansions from the boundary, \arx{2601.04329}.
+\bibitem{KP} J.~Kulp and S.~Pasterski, Multiparticle states for the flat hologram, \href{https://doi.org/10.1007/JHEP08(2025)091}{J. High Energy Phys. \textbf{08} (2025) 091}.
+\bibitem{PS} S.~Pasterski and S.-H.~Shao, A conformal basis for flat space amplitudes, Phys. Rev. D \textbf{96}, 065022 (2017).
+\bibitem{LZ} Y.~T.~A.~Law and M.~Zlotnikov, Massive spinning bosons on the celestial sphere, J. High Energy Phys. \textbf{06} (2020) 079.
+\bibitem{IN} L.~Iacobacci and K.~Nguyen, Celestial decomposition of Wigner's particles, \arx{2411.19219}.
+\bibitem{Have} E.~Have, K.~Nguyen, S.~Prohazka and J.~Salzer, Massive Carrollian fields at timelike infinity, \arx{2402.05190}.
+\bibitem{Zheng} Y.-f.~Zheng, Carrollian dictionary for massive particles at null infinity, \arx{2608.11945}.
+\bibitem{Chen} B.~Chen, Z.~Hu, R.~Liu and W.-J.~Ma, Massive particles in Carrollian holography, \arx{2611.28780}.
+\bibitem{SM} See Supplemental Material at [URL will be inserted by publisher] for the packet and contour calculations, crossed products, charge estimates, and the limits of the two scattering arguments, including Refs.~\cite{PSW,GT}.
+\bibitem{Guevara} A.~Guevara, Celestial OPE blocks, \arx{2108.12706}.
+\bibitem{FPR} L.~Freidel, D.~Pranzetti and A.-M.~Raclariu, A discrete basis for celestial holography, \arx{2212.12469}.
+\bibitem{CMS} J.~Cotler, N.~Miller and A.~Strominger, An integer basis for celestial amplitudes, \arx{2302.04905}.
+\bibitem{CDJ} J.~Cotler, P.~Dhivakar and K.~Jensen, Carrollian holographic duals are nonlocal, \href{https://doi.org/10.1103/f26s-4p77}{Phys. Rev. Lett. \textbf{137}, 091601 (2026)}, \arx{2512.05072}.
+\bibitem{StromingerIR} A.~Strominger, Lectures on the infrared structure of gravity and gauge theory, \arx{1703.05448}.
+\bibitem{PSamp} K.~Prabhu and G.~Satishchandran, Infrared finite scattering theory: Amplitudes and soft theorems, \arx{2402.18637}.
+\bibitem{BH} X.~Bekaert and Y.~Herfray, BMS representations for generic supermomentum, \arx{2505.05368}.
+\bibitem{DH} L.~Donnay and Y.~Herfray, Infrared physics of QED and gravity from representation theory, \arx{2603.06297}.
+\bibitem{Gadde} A.~Gadde, In search of conformal theories, \arx{1702.07362}, Sec.~2.
+\bibitem{Crawley} E.~Crawley, N.~Miller, S.~A.~Narayanan and A.~Strominger, State-operator correspondence in celestial conformal field theory, J. High Energy Phys. \textbf{09} (2021) 132.
+\bibitem{Cross} R.~Correa da Silva, L.~Giorgetti and G.~Lechner, Crossing symmetry and the crossing map, \arx{2402.15763}.
+\bibitem{Chang} C.-M.~Chang, R.~Liu and W.-J.~Ma, Split representation in celestial holography, \arx{2311.08736}.
+\bibitem{ACL} A.~Ashtekar, M.~Campiglia and A.~Laddha, Null infinity, the BMS group and infrared issues, \arx{1808.07093}.
+\bibitem{CL} A.~Chatterjee and D.~A.~Lowe, BMS symmetry, soft particles and memory, \arx{1712.03211}.
+\bibitem{CampL} M.~Campiglia and A.~Laddha, Asymptotic symmetries of gravity and soft theorems for massive particles, \arx{1509.01406}.
+\bibitem{Camp} M.~Campiglia, Null to time-like infinity Green's functions for asymptotic symmetries in Minkowski spacetime, \arx{1509.01408}.
+\bibitem{Mol} I.~Mol, On a Supertranslation Obstruction in Celestial CFT, companion manuscript.
+\bibitem{KM} D.~Kapec and P.~Mitra, Shadows and soft exchange in celestial CFT, Phys. Rev. D \textbf{105}, 026009 (2022).
+\bibitem{Blas} D.~Blas, J.~Mart\'in Camalich and J.~A.~Oller, Unitarization of infinite-range forces: Graviton-graviton scattering, J. High Energy Phys. \textbf{08} (2022) 266.
+\bibitem{MolEnergy} I.~Mol, Positive Energy, Gravitational Memory and the Generalised BMS Group, companion manuscript.
+\bibitem{Prabhu} K.~Prabhu and G.~Satishchandran, Infrared finite scattering theory: Scattering states and representations of the BMS group, \arx{2402.00102}.
+\bibitem{Mackey} G.~W.~Mackey, Imprimitivity for representations of locally compact groups I, Proc. Natl. Acad. Sci. U.S.A. \textbf{35}, 537 (1949).
+\bibitem{Wang} B.-L.~Wang, F.~Gao, L.-J.~Wang and Y.~Sun, An effective and efficient algorithm for the Wigner rotation matrix at high angular momenta, Phys. Rev. C \textbf{106}, 054320 (2022).
+\bibitem{Boyle} M.~Boyle, How should spin-weighted spherical functions be defined?, \arx{1604.08140}.
+\bibitem{PSW} K.~Prabhu, G.~Satishchandran and R.~M.~Wald, Infrared finite scattering theory in quantum field theory and quantum gravity, \arx{2203.14334}.
+\bibitem{GT} P.~Ganguly and S.~Thangavelu, Theorems of Chernoff and Ingham for certain eigenfunction expansions, \arx{2011.09940}.
+\end{thebibliography}
+
+\section*{End Matter}
+\renewcommand{\theequation}{\theapp\arabic{equation}}
+\renewcommand{\theHequation}{EM.\theapp.\arabic{equation}}
+
+\proofpart{rayproof}{From locality at null infinity to null momentum}
+We give the details of the passage from smeared states to \Eq{conditional}. In particular, the origin of a stereographic chart has area zero. An almost-everywhere construction alone would not justify applying the null rotations there.
+
+\subsection{Covariance and the four-momentum measure}
+Let $\Lambda_g$ denote the Lorentz transformation associated with $g$. Since $\dd^2z'=|D|^{-4}\dd^2z$, changing variables in \Eq{smearing} gives $U(g)T=TV(g)$ with
+\begin{equation}\label{testlaw}
+\begin{aligned}
+ (V(g)\varphi)(\lambda,z')&=|D|^2(W_g(z)\varphi(z))(\lambda),\\
+ (W_g(z)h)(\lambda)&=|D|^{-2\mathrm{i}\lambda}
+ \left(\frac{D}{|D|}\right)^{-2J}h(\lambda).
+\end{aligned}
+\end{equation}
+Here $\varphi(z)$ denotes the profile in $\lambda$ and $D=cz+d$ as in \Eq{primarylaw}. The projection removed in \Eq{zeroremoved} commutes with Lorentz transformations. We work in regular spin frames, subdividing compactly supported tests by a partition of unity when a change of chart is necessary.
+
+For disjoint celestial supports put $\nu(B)=\bra{\Psi_\chi}E_P(B)\ket{\Psi_\varphi}$. Cauchy--Schwarz on disjoint spectral projections bounds its total variation by $\|\Psi_\chi\|\|\Psi_\varphi\|$. In \Eq{laplace} replace $b$ by $\zeta\in\C^4$ with $\operatorname{Re}\zeta\in V_+$. On compact subsets of this tube, $(\operatorname{Re}\zeta)_\mu p^\mu\ge c|p|_{\rm E}$ on $\overline V_+$ for some $c>0$, where $|\cdot|_{\rm E}$ is the Euclidean norm. The exponential thus permits differentiation to all orders under the integral. The holomorphic transform vanishes on the open real cone, hence throughout the tube by applying the identity theorem successively in the four coordinates. At $\zeta=b+\mathrm{i}x$ this says that the Fourier transform of $\mathrm{e}^{-b_\mu p^\mu}\nu$ vanishes. The weight is strictly positive, so $\nu=0$, proving \Eq{diag}.
+
+\subsection{The scalar product}
+Continuity of $T$ on tests gives a distributional kernel for $\langle T\chi\vert T\varphi\rangle$ by the Schwartz kernel theorem. By \Eq{diag} it is supported on $z=z'$. Write $N_c$ for the Lorentz group element acting by $z\mapsto z+c$. By \Eq{testlaw} it simply translates both tests. In the expansion of the kernel in normal derivatives of the angular delta distribution, the coefficients are therefore independent of the common angular coordinate. Locally in $\lambda,\lambda'$ we have a finite sum
+\begin{equation}\label{diagonalkernel}
+ \sum_\alpha c_\alpha(\lambda,\lambda')\partial^\alpha\delta^{(2)}(z-z').
+\end{equation}
+The variables of $\overline\chi$ and $\varphi$ are $(\lambda,z)$ and $(\lambda',z')$, respectively. The normal derivative expansion is unique. Differentiating its invariance under \Eq{testdilation} at $a=1$ gives
+\begin{equation}\label{dilation}
+ \big[-|\alpha|+\mathrm{i}(\lambda'-\lambda)\big]c_\alpha=0 .
+\end{equation}
+For $|\alpha|>0$ the multiplier has a smooth reciprocal. At order zero, multiplication by $\lambda'-\lambda$ annihilates the delta distribution but lowers the order of each of its nonzero normal derivatives. Thus $c_0=u(\lambda)\delta(\lambda'-\lambda)$.
+
+Taking $\varphi=hf$ with $\|f\|_{L^2(\dd^2z)}=1$ gives $\langle u,|h|^2\rangle=\|T(hf)\|^2\ge0$. For any nonnegative test $\eta$ take a real smooth cutoff of compact support $\rho$ equal to one near its support. The squares of $\rho\sqrt{\eta+\epsilon}$ tend to $\eta$ in the test topology as $\epsilon\downarrow0$. Hence $u$ is a positive distribution and so a positive Radon measure $\sigma$. This proves \Eq{angularnorm} without assuming a density in $\lambda$.
+
+Put $\mathcal K=L^2(\R,\dd\sigma)$. Unless $T=0$, in which case the assertion is immediate, quotienting the tests by $\ker T$ and completing gives an isometry
+\begin{equation}\label{celisometry}
+ T:L^2(\C,\dd^2z;\mathcal K)\longrightarrow\cH .
+\end{equation}
+The fibre $\mathcal K$ is separable. The factor $|D|^2$ in \Eq{testlaw} compensates for the area Jacobian in the squared norm, and $W_g(z)$ is unitary. Thus $V(g)$ acts unitarily on the completion.
+
+\subsection{Restricting the four-momentum}
+We have no reason to assume that $E_P(B)$ preserves the range of $T$. Its compression to that range need not be a projection. For a continuous function $F$ vanishing at infinity on $\R^4$, put
+\begin{equation}\label{compression}
+ A_F=T^\dagger F(P)T,\qquad \|A_F\|\le\|F\|_\infty .
+\end{equation}
+The map $F\mapsto A_F$ is positive. By \Eq{diag} its matrix elements vanish between tests of disjoint angular supports.
+
+Let $P_D$ multiply by the indicator of a Borel set $D$ in the plane. Approximate vectors supported in $D$ and its complement by restricting them to disjoint compact subsets, using regularity of their squared norm measures. Smooth tests supported in disjoint open neighbourhoods of these compact sets approximate the restricted vectors. Boundedness now gives $(1-P_D)A_FP_D=P_DA_F(1-P_D)=0$.
+
+Thus $A_F$ commutes with every angular multiplication operator. In a countable orthonormal basis of $\mathcal K$ each scalar matrix entry is itself multiplication by a function. Indeed, on a bounded disc its action on the indicator of the disc determines its action on every bounded function supported there. Exhausting the plane by discs gives the multiplier. Testing finite rational complex linear combinations of basis vectors on arbitrary bounded sets gives a measurable field with
+\begin{equation}\label{fibremult}
+ (A_F\varphi)(z)=A_F(z)\varphi(z),\qquad
+ \|A_F(z)\|\le\|F\|_\infty
+\end{equation}
+almost everywhere.
+
+The exceptional set could depend on $F$. First take a countable dense self-adjoint algebra over the complex rationals in $C_0(\R^4)$ containing compactly supported cutoffs $0\le F_n\uparrow1$. Off one null set the bound, rational linearity, adjoint relations and positivity on squares hold simultaneously. Uniform approximation extends the map at each such $z$ to all of $C_0(\R^4)$. Approximating square roots proves positivity on all nonnegative functions.
+
+By the Riesz representation theorem, for each $h\in\mathcal K$ we have a positive measure of mass at most $\|h\|^2$ with
+\begin{equation}\label{riesz}
+ \bra h A_F(z)\ket h=\int_{\R^4}\dd\mu_{h,z}(p)\,F(p).
+\end{equation}
+Since $A_{F_n}\to1$ strongly, testing on $hf$ and using monotone convergence gives
+\begin{equation}\label{fibremass}
+ \int_{\C}\dd^2z\,|f(z)|^2\mu_{h,z}(\R^4)
+ =\|h\|^2\int_{\C}\dd^2z\,|f(z)|^2 .
+\end{equation}
+Hence the mass equals $\|h\|^2$ almost everywhere, first on a countable dense set of $h$'s and then for all $h$ by the uniform bound. Polarisation gives a positive operator-valued measure $M_z$ with $M_z(\R^4)=1_{\mathcal K}$ and $\bra h M_z(B)\ket h=\mu_{h,z}(B)$. Countable additivity holds in matrix elements. Approximation of indicators of open sets from below by continuous functions, followed by the monotone class theorem, gives measurability in $z$ for every Borel set $B$.
+
+For a general packet we consequently have
+\begin{equation}\label{disintegrate}
+ \|E_P(B)T\varphi\|^2
+ =\int_{\C}\dd^2z\,\bra{\varphi(z)}M_z(B)\ket{\varphi(z)} .
+\end{equation}
+Indeed the two measures agree against every $F\in C_0(\R^4)$ by Eqs.~\eqref{compression}--\eqref{riesz}, first for simple fibre-valued functions and then by density since $0\le M_z(B)\le1$. Taking $\varphi=hf$ recovers \Eq{conditional}.
+
+\subsection{Covariance at the origin}
+We shall transport the measures to the origin of the chart and show that the transported measures agree almost everywhere. From $U(g)T=TV(g)$ and covariance of $P^\mu$ we have $V(g)^{-1}A_FV(g)=A_{F\circ\Lambda_g}$. For $g=N_c$ this gives
+\begin{equation}\label{transport}
+ A_F(z+c)=A_{F\circ\Lambda_{N_c}}(z)
+\end{equation}
+almost everywhere. For each fixed $c$, density and \Eq{fibremult} give a common set of full measure for \emph{all} $F$. We may therefore use a test depending on $z$.
+
+Transport the measure at $z$ to the origin by putting $B_F(z)=A_{F\circ\Lambda_{N_{-z}}}(z)$. The translated test depends continuously on $z$ in the uniform norm, first for compactly supported $F$ and then by uniform approximation. Approximating this varying test by simple maps into the countable dense algebra shows that $B_F$ is weakly measurable. By \Eq{transport},
+\begin{equation}\label{commonpoint}
+ B_F(z+c)=A_{F\circ\Lambda_{N_{-(z+c)}}\circ\Lambda_{N_c}}(z)=B_F(z)
+\end{equation}
+for almost every $z$ at each $c$. Fubini and the change of variables $w=z+c$ give equality of the matrix elements at almost every pair $(z,w)$. They are therefore essentially constant.
+
+Take countable dense sets of fibre vectors and tests. Outside one null set the transported maps agree on these sets and hence everywhere by continuity. Choose one such normalised transported map $A^0$ and undo the transport. The formula
+\begin{equation}\label{continuousfield}
+ A_F(z)=A^0_{F\circ\Lambda_{N_z}}
+\end{equation}
+now defines a representative at \emph{every} $z$. It is continuous in operator norm for each $F$, since $A^0$ is contractive. The measures are Lorentz transports of a single normalised measure. For $F$ supported outside $\overline V_+$ we have $F(P)=0$. By continuity $A_F(z)=0$ everywhere, so each measure is supported in $\overline V_+$.
+
+For a general $g$, \Eq{testlaw} gives almost everywhere
+\begin{equation}\label{pointcov}
+ W_g(z)^\dagger A_F(g\cdot z)W_g(z)=A_{F\circ\Lambda_g}(z).
+\end{equation}
+In regular frames $W_g(z)$ is strongly continuous by dominated convergence in $\dd\sigma$. Both sides thus have continuous matrix elements and agree everywhere in their common chart. For the null rotations in \Eq{nullmobius}, $W_g(0)=1$. Uniqueness in \Eq{riesz} now gives invariance of $\mu_{h,0}$ for each $h$.
+
+To check \Eq{nullmom} in the convention of \Eq{direction}, represent $p$ by
+\begin{equation}\label{spinormomentum}
+ \mathsf p=\begin{pmatrix}p^-&p^1+\mathrm{i}p^2\\
+ p^1-\mathrm{i}p^2&p^+\end{pmatrix},
+ \qquad g=\begin{pmatrix}1&0\\c&1\end{pmatrix}.
+\end{equation}
+The first row of $g\mathsf p g^\dagger$ gives \Eq{nullmom} with $\vec a=(\operatorname{Re}c,-\operatorname{Im}c)$. The argument following that equation confines $\mu_{h,0}$ to the ray through $q(0,0)$ and the origin. By \Eq{pointcov} the same assertion holds at $z$ for the ray through $q(z,\bar z)$. Since this holds for every $h$, $M_z$ vanishes off that ray and the origin. Moreover $M_z(\{0\})=0$ almost everywhere by \Eq{zeroremoved} and \Eq{disintegrate}, hence everywhere by transport. Equation~\eqref{disintegrate} proves the support assertion for arbitrary tests.
+
+\proofpart{lowproof}{The probability of zero in the limiting distribution of rescaled spin}
+On the future mass shell $P^\mu P_\mu=M^2>0$ the point $P^\mu=(M,\vec{0})$ has measure zero. We cannot simply evaluate the conditional charge projections there. For Eq.~\eqref{spin} we transport them from almost every $P$ to a common centre-of-momentum frame. At fixed invariant mass pull the conditional spectral system back to the Lorentz group by $h\mapsto P^\mu=M h^\mu{}_0$. Transport the charges by $h^{-1}$ and the fibre projections by the inverse Wigner rotation $V(B_P^{-1}h)^{-1}$. Covariance makes this system invariant almost everywhere under each left translation. Applying Fubini to matrix elements on a countable determining family makes it essentially constant. Right multiplication by a rotation fixing $(M,\vec{0})$ now gives little-group covariance of that constant system. The usual shell measure class follows from the timelike Poincar\'e decomposition. We use the double cover for half-integral spins.
+
+The same argument for $SO(3)\to\mathbb{RP}^2$ gives a covariant charge system at a reference beam axis when charge and axis commute.
+
+Varying the momentum ensures that the test in \Eq{cut} sees every harmonic degree above one. Varying the rotation in the centre-of-momentum frame then rules out a stationary response for almost every orientation of a nonuniform charge. First, almost every boost gives $f_P$ a nonzero component of \emph{each} degree $l\ge2$. These components depend analytically on the boost. If one vanished identically, the closed Lorentz span of $f$ in $C^\infty(S^2)$ would miss that harmonic space, by the rotation--boost decomposition. Rotation projection, however, supplies an entire degree $k\ge2$ in the span. Differentiation along an axial boost acts up to sign on its zonal polynomial by
+\begin{equation}\label{boostrecurrence}
+ \begin{aligned}
+ -(1-x^2)P_k'-xP_k
+ &=\frac{(k-1)(k+1)}{2k+1}P_{k+1}\\
+ &\quad-\frac{k(k+2)}{2k+1}P_{k-1}.
+ \end{aligned}
+\end{equation}
+Both coefficients are nonzero for $k\ge2$. Iterating and projecting gives every degree above one. The zero set of each nontrivial analytic component norm squared has measure zero, and there are only countably many degrees.
+
+At such a momentum a nonuniform $\charge_0$ has some higher harmonic. Orthogonality of rotation matrices then makes $R\mapsto\charge_0[Rf_P]$ nonconstant. It is analytic even for a distributional $\charge_0$, since $f_P$ is analytic on the compact sphere and the distribution has finite order. Its critical set has Haar measure zero. Write $\ket{w_P}$ for the component of $\ket{w}$ at momentum $P$. Let $Q$ project onto $B_f=0$ outside the collective subspace. By covariance, integrating $\|QV(R)\ket{w_P}\|^2$ over rotations amounts to integrating the indicator of that critical set first, for each nonuniform charge. Fubini gives zero. Strong continuity of $V$ gives zero at the identity. Integration over $P$ proves the assertion.
+
+For any $\epsilon>0$, the shrinking window in \Eq{cut} eventually lies in $[0,\epsilon]$ after rescaling. Weak convergence gives an upper limit at most $\PP_w(B_f\le\epsilon)$. Taking $\epsilon\downarrow0$ gives $\|E_{\col}\ket{w}\|^2$. The collective projection reduces rotations, and $U(tf)$ on its range is the scalar $\mathrm{e}^{\mathrm{i}tL_P[f]}$ at each momentum. Hence the spin distribution on this component is unchanged. As $J_t\to\infty$ the cut retains its entire norm, giving the opposite inequality.
+
+\proofpart{rigidity}{The Einstein partial waves}
+The four helicity configurations at an unoriented axis need not give four copies of a large spin. The two equal-helicity sectors are even functions on the sphere. For mixed helicities let $\vec{m}$ point along the positive-helicity graviton. The two assignments at a given axis are values of a \emph{single} spin-weight-four section at $\vec{m}$ and $-\vec{m}$. Its spin-weighted spherical harmonics supply one copy of each $j\ge4$. Thus the rotation multiplicities are
+\begin{equation}
+ m_j=2\,\mathbf1_{\{j\ {\rm even}\}}+\mathbf1_{\{j\ge4\}} .
+ \label{mult}
+\end{equation}
+
+The charge projections and rotations form a system of imprimitivity. Disintegrate over compact rotation orbits and apply the imprimitivity theorem to each transitive system \cite{Mackey,BH,Prabhu}. The rotation representation on an orbit is induced from a representation of its stabiliser. Finite $m_j$ exclude a diffuse family carrying spin $j$, for such a family would give an infinite-dimensional multiplicity space. Since the spins are countable, the measure is concentrated on countably many orbits.
+
+For a finite stabiliser, character restriction against any stabiliser irreducible has an identity term growing like $2j+1$, with every other term bounded. This contradicts \Eq{mult}. A proper infinite closed subgroup has a one-dimensional identity component, hence is an axial $SO(2)$ or its normaliser. Restriction to magnetic weights shows that a nonzero weight of magnitude $k$ contributes once at each $j\ge k$ (the normaliser combines the two signs). Weight zero contributes all spins for $SO(2)$ and one parity for the normaliser. The missing spins 1 and 3 therefore leave only even towers or tails starting at $k\ge4$.
+
+Consequently each nonuniform irreducible occurs at every sufficiently large even spin. Group all equivalent copies of one such irreducible together. By Schur's lemma $S_G$ acts on their multiplicity space by a single finite matrix, identical at all those spins. Since the representation is fixed, global distributional convergence tests the corresponding matrix of $A_G$ on smooth harmonics at any one of these spins. Its limit is common to them all. Hence the limiting blocks $A_j$ would share an eigenvalue $r$, independently of the choice of helicity basis.
+
+Two rotation-invariant extensions of the same kernel from separated axes can differ only by distributions supported at $\vec{m}'=\pm\vec{m}$. We call these contact terms. To see whether they can restore a common eigenvalue, choose one invariant finite part of the Born kernel. Write $x=(1-\cos\theta)/2$ and $H_n=\sum_{k=1}^n k^{-1}$, with $H_0=0$. In the equal-helicity sector
+\begin{equation}\label{legendreintegral}
+ \int_0^1\dd x\,\frac{P_j(1-2x)-1}{x}=-2H_j .
+\end{equation}
+By the Legendre recurrence the increment from $j-1$ to $j$ is $-2/j$, and the $j=0$ integral vanishes. Exchange gives the same term on even spins. In the mixed channel the positive-helicity direction orients the axis, so we need only the kernel $(1-x)^3/x$. The rotation element $d^j_{44}$ supplies $(1-x)^4P_{j-4}^{(0,8)}(1-2x)$ \cite{Blas,Wang}. With $n=j-4$ the finite part is
+\begin{equation}
+ \begin{aligned}
+ &\int_0^1\dd x\,\frac{(1-x)^7P_n^{(0,8)}(1-2x)-1}{x}\\
+ &\quad=-H_n-H_{n+8}+(-1)^n B(n+1,8).
+ \end{aligned} \label{finite}
+\end{equation}
+To verify it, write $(1-x)^7/x=(1-x)^8[1/x+1/(1-x)]$. In the first integral replace $1/x$ by $x^{\epsilon-1}$ and subtract $1/\epsilon$. Rodrigues' formula for the weighted polynomial is
+\begin{equation}\label{rodrigues}
+ (1-x)^8P_n^{(0,8)}(1-2x)=\frac{1}{n!}
+ \frac{\dd^n}{\dd x^n}\big[x^n(1-x)^{n+8}\big].
+\end{equation}
+Integration by parts, initially for $\operatorname{Re}\epsilon>n$, gives $(1-\epsilon)_n B(\epsilon,n+9)/n!$ before subtraction. Its constant term at zero is $-H_n-H_{n+8}$. In the second integral all $n$ derivatives fall on $(1-x)^{-1}$ and give the signed beta term in \Eq{finite}. On even spins the beta term and the shifts $H_{j\pm4}-H_j$ are rational functions of $j$. Each of the three diagonal entries therefore contains $-2H_j$ with a nonzero constant multiplier, up to rational terms.
+
+Lift the two scalar slots by even projection and denote the difference from the chosen finite part by $C$. Its support lies on the diagonal and the antipodal graph. To treat the three helicity slots alike we can convert the spin-weight-four slot to scalar harmonics. With $D=\operatorname{diag}(1,1,\eth^4)$, where $\eth$ raises spin weight \cite{Boyle}, $D^\dagger C D$ has invariant scalar entries with the same support restriction. Each is a polynomial in the Laplacian, possibly composed with the antipodal map. To see this, move the antipodal graph to the diagonal. A distribution there has finite transverse order on the compact sphere. Rotation averaging its coefficients yields smooth invariant tensors, and the principal symbol invariant under the tangent-plane rotations is a multiple of a power of the squared cotangent norm. Subtract the corresponding power of the Laplacian and proceed by induction.
+
+For even $j\ge4$ the antipodal map contributes $+1$ and the matrix of $D$ is
+\begin{equation}\label{spinrescaling}
+ d_j=\operatorname{diag}\left(1,1,\sqrt{\frac{(j+4)!}{(j-4)!}}\right).
+\end{equation}
+Consequently
+\begin{equation}
+ \det\big[d_j(A_j-rI)d_j\big]=\sum_{a=0}^3 c_a(j)H_j^a.\label{det}
+\end{equation}
+Here $c_a\in\C(j)$ and $c_3\not\equiv0$. The off-diagonal contact terms are polynomial after raising, and the squared raising factor is itself polynomial. The cubic term comes solely from the three logarithmic entries. On clearing denominators take the largest power of $j$, then the largest surviving power of $H_j$ at that order. Since $H_j\sim\log j$, that term dominates eventually. The determinant cannot vanish for all sufficiently large even spins. This excludes the nonuniform orbit.
+
+\end{document}
